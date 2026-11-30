@@ -5,8 +5,9 @@
  *  brand name, contact details, location, hours and site photos.
  *  Components read from this file — no need to edit them.
  *
- *  The MENU (dishes, photos, portions, prices) is managed in the
- *  admin dashboard at /admin, not here.
+ *  The words on the website (headlines, story, section text) live in
+ *  config/content.ts. The MENU (dishes, photos, portions, prices) is
+ *  managed in the admin dashboard at /admin, not here.
  * ─────────────────────────────────────────────────────────────
  */
 
@@ -15,7 +16,9 @@
 export const brand = {
   /** Temporary name. Change it here and it updates everywhere (nav, footer, SEO, share cards). */
   name: "YOUR COASTAL KITCHEN",
-  /** Shorter form used in tight spaces (mobile nav, browser tab). */
+  /** How the name is set in the logo and the large footer wordmark. */
+  wordmark: "Your Coastal Kitchen",
+  /** Shorter form used in tight spaces (browser tab, home-screen icon). */
   shortName: "Coastal Kitchen",
   tagline: "A Little Taste of the Coast.",
   description:
@@ -45,6 +48,7 @@ export const contact = {
   instagramUrl: "",
   instagramHandle: "",
 
+  /** Email address shown in Contact and in the privacy note. Leave empty to show a placeholder. */
   email: "",
 } as const;
 
@@ -75,26 +79,7 @@ export const hours: { days: string; time: string }[] = [
   { days: "Saturday – Sunday", time: "To be announced" },
 ];
 
-/* ── Original menu ─────────────────────────────────────────── */
-/*
- * The menu is now managed at /admin and stored in the database.
- * This list was imported once by `npm run db:setup`; editing it has no
- * effect on the website after that. Kept as the record of the starting menu.
- */
-
-export type MenuItem = {
-  id: string;
-  name: string;
-  /** Optional local-language name shown under the dish name. */
-  localName?: string;
-  category?: string;
-  description: string;
-  /** Use a number (e.g. 180) once prices are final. Until then a string such as "Coming Soon" is shown. */
-  price: number | string;
-  veg: boolean;
-  spiceLevel?: 1 | 2 | 3;
-  image: SiteImage;
-};
+/* ── Photos ────────────────────────────────────────────────── */
 
 /**
  * Photos: put files in /public/images. `src` is given WITHOUT an extension —
@@ -116,8 +101,100 @@ export type SiteImage = {
 export type PhotoCredit = {
   author: string;
   license: string;
+  /** Link to the licence text. */
+  licenseUrl?: string;
   /** Link to the photo's source page. */
   url: string;
+  /** What was changed, as the licence asks, e.g. "cropped and colour-graded". */
+  changes?: string;
+};
+
+const commons = (author: string, page: string): PhotoCredit => ({
+  author,
+  license: "CC BY-SA 4.0",
+  licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+  url: page,
+  changes: "cropped and colour-graded",
+});
+
+/**
+ * Stand-in dish photos: bundled photos that are not of your own food. While a dish uses
+ * one of these, the menu shows a small "Serving suggestion" note on it. Uploading your own
+ * photo for the dish in /admin replaces it and the note disappears automatically.
+ */
+export const standInDishPhotos = {
+  label: "Serving suggestion",
+  /** Credits for bundled dish photos used under a free licence (keyed by photo path). */
+  credits: {
+    "/images/neer-dose.jpg": commons("Harikrishnan N", "https://commons.wikimedia.org/wiki/File:Neer_Dose_-_Hotel_Latha,_Kota,_Udupi_-_Karnataka_-_PXL2415.jpg"),
+  } as Record<string, PhotoCredit>,
+};
+
+/** Site photos outside the menu. Alt text describes what is actually in each photo. */
+export const images = {
+  hero: {
+    src: "/images/story-cooking",
+    alt: "Chicken sukka in an iron kadai, coated in roasted masala with curry leaves, steam rising",
+    brief:
+      "Landscape 3:2, 3000px+: Chicken Sukka close-up in an iron kadai or brass bowl, steam rising, dark background, dark space on the left for the headline. Plus an 8-second steam video.",
+  },
+  storyMain: {
+    src: "/images/story-kori-sukka",
+    alt: "Mangalorean kori sukka cooking in a pot, thick with roasted coconut masala",
+    brief: "Portrait 4:5: hands roasting masala in an iron kadai over flame, steam and warm light.",
+    credit: commons("Yakshitha", "https://commons.wikimedia.org/wiki/File:Kori_Sukka_prepared_during_Aati_Amavasya.jpg"),
+  },
+  storySmall: {
+    src: "/images/story-coconut",
+    alt: "Freshly grated coconut beside a halved coconut on a banana leaf",
+    brief: "Square or portrait: freshly grated coconut and curry leaves next to a traditional grinding stone.",
+  },
+  cookingSpice: {
+    src: "/images/story-spices",
+    alt: "Dried red chillies, coriander seeds, black peppercorns and cumin in a stone bowl",
+    brief: "Portrait 2:3: Byadgi chillies, coriander, pepper, cumin and fresh grated coconut on stone or brass, overhead.",
+  },
+  cookingMasala: {
+    src: "/images/cooking-masala",
+    alt: "Close-up of Mangalorean chicken sukka masala in a steel pot",
+    brief: "Portrait 2:3 + 6-second video: bubbling masala or gravy, macro.",
+    credit: commons("Denzil Sebastian", "https://commons.wikimedia.org/wiki/File:Chicken_Sukka_Mangalorean_Cusine.JPG"),
+  },
+  cookingTava: {
+    src: "/images/cooking-tava",
+    alt: "Neer dose batter spread on a hot tava, steam rising",
+    brief: "Portrait 2:3 + 6-second video: the kadai or tava over a live flame.",
+    credit: commons("Yakshitha", "https://commons.wikimedia.org/wiki/File:Pouring_neer_dosa_batter_to_pan.jpg"),
+  },
+  cookingLace: {
+    src: "/images/cooking-lace",
+    alt: "A thin, lacy neer dose cooking on a tava, seen from above",
+    brief: "Portrait 2:3: a finished plate on banana leaf with steam, backlit.",
+    credit: commons("Yakshitha", "https://commons.wikimedia.org/wiki/File:Neer_Dosa_(%E0%B2%A8%E0%B3%80%E0%B2%B0%E0%B3%81_%E0%B2%A6%E0%B3%8B%E0%B2%B8%E0%B3%86).jpg"),
+  },
+} satisfies Record<string, SiteImage>;
+
+/* ── Original menu ─────────────────────────────────────────── */
+/*
+ * The menu is managed at /admin and stored in the database.
+ * `npm run db:setup` imported this list once; editing it has no effect on
+ * the website after that. Kept as the record of the starting menu.
+ */
+
+export type MenuItem = {
+  id: string;
+  name: string;
+  /** Optional second line shown under the dish name. */
+  localName?: string;
+  /** Optional dish name in Kannada script. */
+  nameKannada?: string;
+  category?: string;
+  description: string;
+  /** Use a number (e.g. 180) once prices are final. Until then a string such as "Coming Soon" is shown. */
+  price: number | string;
+  veg: boolean;
+  spiceLevel?: 0 | 1 | 2 | 3;
+  image: SiteImage;
 };
 
 export const currency = "₹";
@@ -127,6 +204,7 @@ export const menu: MenuItem[] = [
     id: "chicken-sukka",
     name: "Chicken Sukka",
     localName: "Mangalorean dry roast",
+    nameKannada: "ಚಿಕನ್ ಸುಕ್ಕ",
     category: "Signature Speciality",
     description:
       "Traditional coastal-style chicken cooked with aromatic roasted spices, coconut and curry leaves. Rich, spicy and packed with authentic Mangalorean flavours.",
@@ -134,8 +212,8 @@ export const menu: MenuItem[] = [
     veg: false,
     spiceLevel: 3,
     image: {
-      src: "/images/chicken-sukka",
-      alt: "Mangalorean dry Chicken Sukka — bite-sized chicken in a dark roasted masala with curry leaves, served in a brass bowl on a banana leaf",
+      src: "/images/chicken-sukka-plate.jpg",
+      alt: "Mangalorean chicken sukka in a clay pot lined with banana leaf, with curry leaves, grated coconut and lemon",
       brief:
         "Dry, semi-dry sukka: bite-sized chicken, thick dark reddish-brown roasted masala, visible roasted grated coconut, curry leaves, caramelised onions, very little gravy. Brass bowl or banana-leaf-lined plate.",
     },
@@ -144,14 +222,15 @@ export const menu: MenuItem[] = [
     id: "chicken-gravy-kori-rotti",
     name: "Chicken Gravy with Kori Rotti",
     localName: "Kori Rotti",
+    nameKannada: "ಕೋರಿ ರೊಟ್ಟಿ",
     description:
       "Traditional crispy kori rotti paired with rich, flavourful coastal chicken gravy prepared with authentic Mangalorean spices.",
     price: "Coming Soon",
     veg: false,
     spiceLevel: 2,
     image: {
-      src: "/images/kori-rotti",
-      alt: "Crisp, paper-thin kori rotti beside a bowl of rich coastal chicken gravy",
+      src: "/images/kori-rotti-plate.jpg",
+      alt: "Crisp kori rotti on a banana leaf beside a clay pot of coastal chicken curry",
       brief:
         "Brass bowl of rich reddish-brown coastal chicken gravy, with separate crisp, thin kori rotti wafers alongside. Banana-leaf presentation.",
     },
@@ -159,6 +238,7 @@ export const menu: MenuItem[] = [
   {
     id: "mushroom-biryani",
     name: "Mushroom Biryani",
+    nameKannada: "ಮಶ್ರೂಮ್ ಬಿರಿಯಾನಿ",
     description:
       "Aromatic basmati rice cooked with fresh mushrooms, fragrant spices and a delicious blend of herbs.",
     price: "Coming Soon",
@@ -173,31 +253,43 @@ export const menu: MenuItem[] = [
   },
 ];
 
-/* ── Other photography ─────────────────────────────────────── */
-
-export const images = {
-  hero: {
-    src: "/images/hero-food-truck",
-    alt: "Our dark-green food truck at night, glowing with warm golden light beneath palm trees",
-    brief:
-      "Wide landscape shot: dark-green food truck at night, warm golden lighting, palm trees / tropical foliage. Leave dark space on the left for the headline.",
+/*
+ * Dishes added on 30 Nov 2026 from the owner's brief. `npm run db:setup` adds each one
+ * once if no dish with the same name exists yet; after that, edit them in /admin.
+ * The descriptions are drafts for the owner to confirm or rewrite in /admin.
+ */
+export const menuAdditions: (MenuItem & { categoryName: string })[] = [
+  {
+    id: "neer-dose",
+    name: "Neer Dose",
+    nameKannada: "ನೀರ್ ದೋಸೆ",
+    categoryName: "Coastal Meals",
+    description: "Soft, lacy rice crêpes, a Mangalorean favourite.",
+    price: "Coming Soon",
+    veg: true,
+    spiceLevel: 0,
+    image: {
+      src: "/images/neer-dose.jpg",
+      alt: "Folded neer dose on a banana leaf with coconut chutney",
+      brief: "Neer Dose folded on banana leaf, overhead, plus a close-up of the lace texture. 4:5 and 1:1.",
+    },
   },
-  storyMain: {
-    src: "/images/story-cooking",
-    alt: "Chicken sukka steaming in an iron kadai, coated in roasted masala with coconut and curry leaves",
-    brief: "Portrait: hands roasting masala in an iron kadai over flame, steam and warm light.",
+  {
+    id: "mangalorean-chicken-chilli",
+    name: "Mangalorean Chicken Chilli",
+    nameKannada: "ಚಿಕನ್ ಚಿಲ್ಲಿ",
+    categoryName: "Chicken Specials",
+    description: "Chicken tossed with chillies, Mangalorean style.",
+    price: "Coming Soon",
+    veg: false,
+    spiceLevel: 3,
+    image: {
+      src: "/images/chicken-chilli-plate.jpg",
+      alt: "Chicken chilli in a white dish, topped with spring onion, coriander and green chilli",
+      brief: "Chicken Chilli being tossed over the flame, plus plated. 4:5 + a 6-second video.",
+    },
   },
-  storySpices: {
-    src: "/images/story-spices",
-    alt: "Dried red chillies, coriander seeds, black peppercorns and cumin in a stone bowl",
-    brief: "Overhead: Byadgi chillies, coriander, pepper, cumin and fresh grated coconut on stone or brass.",
-  },
-  storyCoconut: {
-    src: "/images/story-coconut",
-    alt: "Freshly grated coconut beside a halved coconut on a banana leaf",
-    brief: "Close-up: freshly grated coconut and curry leaves next to a traditional grinding stone.",
-  },
-} satisfies Record<string, SiteImage>;
+];
 
 /* ── Navigation ────────────────────────────────────────────── */
 
@@ -206,4 +298,5 @@ export const navLinks = [
   { label: "Our Story", href: "#story" },
   { label: "Menu", href: "#menu" },
   { label: "Find Us", href: "#find-us" },
+  { label: "Contact", href: "#contact" },
 ] as const;
