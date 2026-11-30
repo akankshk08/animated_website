@@ -66,11 +66,11 @@ export default function FindUs() {
           <h2 id="find-heading" data-rise className="display text-[clamp(2.75rem,6vw,5.5rem)]">
             {findUsContent.heading}
           </h2>
-          <p className="max-w-[32rem] text-lg leading-relaxed text-smoke lg:pb-2">{findUsContent.intro}</p>
+          <p data-reveal-stagger className="max-w-[32rem] text-lg leading-relaxed text-smoke lg:pb-2">{findUsContent.intro}</p>
         </header>
 
         <div className="mt-14 grid gap-10 lg:mt-20 lg:grid-cols-12 lg:gap-12">
-          <div className="lg:col-span-5">
+          <div data-reveal-stagger className="lg:col-span-5">
             <dl className="divide-y divide-kadai/15 border-y border-kadai/15">
               <div className="py-6">
                 <dt className="text-sm text-smoke">Where</dt>
@@ -126,7 +126,7 @@ export default function FindUs() {
             <h3 data-rise className="display text-[clamp(2.25rem,4vw,3.5rem)]">{findUsContent.contactHeading}</h3>
             <p className="mt-5 max-w-[28rem] text-lg leading-relaxed text-smoke">{findUsContent.contactIntro}</p>
           </div>
-          <ul className="divide-y divide-kadai/15 border-y border-kadai/15 lg:col-span-7">
+          <ul data-reveal-stagger className="divide-y divide-kadai/15 border-y border-kadai/15 lg:col-span-7">
             {rows.map((row) => {
               const inner = (
                 <>

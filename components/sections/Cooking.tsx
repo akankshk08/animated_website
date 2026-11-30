@@ -14,7 +14,7 @@ export default function Cooking() {
           <h2 id="cooking-heading" data-rise className="display text-[clamp(2.75rem,6vw,5.5rem)]">
             {cookingContent.heading}
           </h2>
-          <p className="max-w-[30rem] text-lg leading-relaxed text-ash lg:pb-2">{cookingContent.intro}</p>
+          <p data-reveal-stagger className="max-w-[30rem] text-lg leading-relaxed text-ash lg:pb-2">{cookingContent.intro}</p>
         </header>
       </div>
 

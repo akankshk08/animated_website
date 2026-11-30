@@ -25,15 +25,44 @@ export function risingHeadlines() {
   }
 }
 
-/** 6 · Ink-fill sentence: words darken from a still-readable tone to full ink as you scroll. */
+/** 6 · Ink-fill sentence: once in view, the words darken one after another from a still-readable tone to full ink. */
 export function inkFill() {
   for (const el of all("[data-ink]")) {
     const split = SplitText.create(el, { type: "words", aria: "auto" });
     gsap.fromTo(
       split.words,
       { color: "#8f8571" },
-      { color: "#121411", ease: "none", stagger: 0.1, scrollTrigger: { trigger: el, start: "top 78%", end: "bottom 40%", scrub: true } }
+      { color: "#121411", duration: 0.6, ease: "power1.out", stagger: 0.07, scrollTrigger: { trigger: el, start: "top 72%", once: true } }
     );
+  }
+}
+
+/**
+ * Chapter content enters with the chapter: the children of every [data-reveal-stagger] block
+ * rise gently into place one after another, once. Lighter (shorter, smaller) on phones.
+ */
+export function revealGroups(light: boolean) {
+  for (const group of all("[data-reveal-stagger]")) {
+    const children = Array.from(group.children).filter((c): c is HTMLElement => c instanceof HTMLElement && getComputedStyle(c).display !== "none");
+    // A block of plain text (e.g. one paragraph) enters as a whole.
+    const items = children.length ? children : [group];
+    gsap.from(items, {
+      opacity: 0,
+      y: light ? 14 : 28,
+      duration: light ? 0.7 : 1,
+      ease: "power3.out",
+      stagger: light ? 0.06 : 0.09,
+      clearProps: "transform,opacity",
+      scrollTrigger: { trigger: group, start: "top 86%", once: true },
+    });
+  }
+}
+
+/** Cooking captions on phones: each frame's word and caption rise in as the frame arrives. */
+export function captionReveals() {
+  for (const frame of all("[data-strip-frame]")) {
+    const parts = frame.querySelectorAll("figcaption > *");
+    gsap.from(parts, { opacity: 0, y: 18, duration: 0.8, ease: "power3.out", stagger: 0.1, scrollTrigger: { trigger: frame, start: "top 80%", once: true } });
   }
 }
 
@@ -75,6 +104,9 @@ export function frameShrink(full: boolean) {
   tl.to(copy, { yPercent: -22, opacity: 0, ease: "none" }, 0);
   if (full) {
     tl.to(photo, { scale: 0.88, borderRadius: 28, ease: "none" }, 0);
+    // The photo itself eases in slightly as its frame shrinks: a gentle sense of depth.
+    const img = photo.querySelector("img");
+    if (img) tl.fromTo(img, { scale: 1 }, { scale: 1.08, ease: "none" }, 0);
     if (veil) tl.to(veil, { opacity: 0.55, ease: "none" }, 0);
   } else {
     tl.to(photo, { opacity: 0.35, ease: "none" }, 0);

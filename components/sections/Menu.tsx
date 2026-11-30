@@ -18,7 +18,7 @@ export default function Menu({ items }: { items: MenuCardProduct[] | null }) {
           <h2 id="menu-heading" data-rise className="display text-[clamp(3rem,7vw,6.5rem)]">
             {menuContent.heading}
           </h2>
-          <div className="lg:pb-2">
+          <div data-reveal-stagger className="lg:pb-2">
             <p className="max-w-[32rem] text-lg leading-relaxed text-coco/85">{menuContent.intro}</p>
             <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="btn btn-outline mt-7">
               <WhatsAppIcon size={17} />

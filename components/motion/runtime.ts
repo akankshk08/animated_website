@@ -12,6 +12,8 @@ import {
   filmStrip,
   frameShrink,
   inkFill,
+  captionReveals,
+  revealGroups,
   magneticButtons,
   risingHeadlines,
   stackedFrames,
@@ -104,6 +106,7 @@ export function startMotion(): () => void {
           add(openingScene(phone));
           risingHeadlines();
           inkFill();
+          revealGroups(phone);
           curtainReveals();
           frameShrink(laptop);
           wordmarkRise();
@@ -113,6 +116,7 @@ export function startMotion(): () => void {
             add(magneticButtons());
           } else {
             add(stackedFrames());
+            captionReveals();
           }
           return () => undo.forEach((fn) => fn());
         }

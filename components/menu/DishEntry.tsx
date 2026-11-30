@@ -39,6 +39,7 @@ export default function DishEntry({ item, index, photo = "mobile", active = true
     <article
       aria-labelledby={headingId}
       data-dish-index={index}
+      data-reveal-stagger
       className={`group transition-opacity duration-500 ${photo === "mobile" ? "lg:flex lg:min-h-[78svh] lg:flex-col lg:justify-center lg:py-10" : ""} ${active ? "opacity-100" : "lg:opacity-70"}`}
     >
       <DishPhoto

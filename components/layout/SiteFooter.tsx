@@ -19,7 +19,7 @@ export default function SiteFooter({ menu }: { menu: MenuCardProduct[] | null })
     <footer className="relative overflow-hidden bg-leaf-deep text-coco">
       <TileLine className="text-brass/45" />
       <div className="mx-auto max-w-[1400px] px-5 pt-20 sm:px-8 lg:px-12">
-        <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-12">
+        <div data-reveal-stagger className="grid gap-12 sm:grid-cols-2 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <a href="#home" aria-label={`${brand.name} — back to top`} className="text-coco">
               <Wordmark className="text-2xl" />
