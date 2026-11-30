@@ -1,32 +1,33 @@
-import { images } from "@/config/brand";
-import { resolveImage } from "@/lib/images";
-import Navbar from "@/components/Navbar";
-import Hero from "@/components/Hero";
-import MenuSection from "@/components/MenuSection";
-import OurStory from "@/components/OurStory";
-import WhyChooseUs from "@/components/WhyChooseUs";
-import FindUs from "@/components/FindUs";
-import Footer from "@/components/Footer";
-import FloatingWhatsApp from "@/components/FloatingWhatsApp";
+import { loadPublishedMenu } from "@/lib/data/menu";
+import SiteHeader from "@/components/layout/SiteHeader";
+import SiteFooter from "@/components/layout/SiteFooter";
+import FloatingWhatsApp from "@/components/layout/FloatingWhatsApp";
+import Hero from "@/components/sections/Hero";
+import Story from "@/components/sections/Story";
+import Menu from "@/components/sections/Menu";
+import Cooking from "@/components/sections/Cooking";
+import FindUs from "@/components/sections/FindUs";
 import StructuredData from "@/components/StructuredData";
 
 // The menu comes from the database, so render on each request to always show the latest changes.
 export const dynamic = "force-dynamic";
 
-export default function HomePage() {
+export default async function HomePage() {
+  const menu = await loadPublishedMenu();
+
   return (
     <>
-      <Navbar />
+      <SiteHeader />
       <main id="main">
-        <Hero image={resolveImage(images.hero)} />
-        <MenuSection />
-        <OurStory />
-        <WhyChooseUs />
+        <Hero />
+        <Story />
+        <Menu items={menu} />
+        <Cooking />
         <FindUs />
       </main>
-      <Footer />
+      <SiteFooter menu={menu} />
       <FloatingWhatsApp />
-      <StructuredData />
+      <StructuredData menu={menu} />
     </>
   );
 }

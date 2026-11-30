@@ -1,7 +1,8 @@
 # YOUR COASTAL KITCHEN — website
 
 Premium one-page website for a coastal Karnataka / Mangalorean food truck in Bangalore.
-Built with Next.js (App Router), React, TypeScript, Tailwind CSS, Framer Motion and Lucide icons.
+Built with Next.js (App Router), React, TypeScript, Tailwind CSS and Lucide icons, with the fonts Fraunces and Anek Kannada.
+Scroll animation (GSAP and Lenis) is added in the next phase of the redesign.
 
 ## Run it
 
@@ -43,6 +44,7 @@ There is no public sign-up. To add another admin or reset a password, run `npm r
 5. After your first sign-in at `https://<your-project>.vercel.app/admin`, delete `ADMIN_PASSWORD` (and `ADMIN_EMAIL`) from the environment variables. They are only used when no admin exists yet.
 6. Set `NEXT_PUBLIC_SITE_URL` to your site's address (e.g. `https://<your-project>.vercel.app`) and redeploy, so share links and SEO use the right address.
 7. In Turso, check that backups / point-in-time recovery are on for your database.
+8. **Visitor statistics (optional, cookie-free):** Vercel → your project → Analytics → Enable. Admin pages are never counted. The privacy page (`/privacy`) already describes it.
 
 Other hosts work too: any Node.js server with `npm run build && npm start`. Without Blob, photos are saved in `UPLOAD_DIR` (default `./data/uploads`) — back that folder up along with the database.
 
@@ -53,35 +55,41 @@ npm test                         # quick checks (prices, WhatsApp message, valid
 npm run build && npm run test:api   # full API tests against a throwaway database
 ```
 
-## Change content — one file: `config/brand.ts`
+## Change content
 
-| What | Where in `config/brand.ts` |
-|------|---------------------------|
-| Brand name (used everywhere, incl. SEO & share card) | `brand.name`, `brand.shortName` |
-| WhatsApp number & pre-filled message | `contact.whatsappNumber` (digits only, e.g. `919876543210`), `contact.whatsappMessage` |
-| Phone for click-to-call | `contact.phone` (`+919876543210`) and `contact.phoneDisplay` |
-| Instagram | `contact.instagramUrl`, `contact.instagramHandle` |
-| Truck location & map | `location.spotName`, `location.mapsQuery` (full address) or `location.coordinates` (`{ lat, lng }`), `location.mapZoom` |
-| Opening hours | `hours` |
-| Menu items, photos & prices | **Admin dashboard at `/admin`** (no code editing needed) |
-| Site photos (hero, Our Story) & alt text | `images` |
+| What | Where |
+|------|-------|
+| Brand name (used everywhere, incl. SEO & share card) | `config/brand.ts` → `brand.name`, `brand.wordmark`, `brand.shortName` |
+| WhatsApp number & pre-filled message | `config/brand.ts` → `contact.whatsappNumber` (digits only, e.g. `919876543210`), `contact.whatsappMessage` |
+| Phone for click-to-call | `config/brand.ts` → `contact.phone` (`+919876543210`) and `contact.phoneDisplay` |
+| Instagram, email | `config/brand.ts` → `contact.instagramUrl`, `contact.instagramHandle`, `contact.email` |
+| Truck location & map | `config/brand.ts` → `location.spotName`, `location.mapsQuery` (full address) or `location.coordinates` (`{ lat, lng }`), `location.mapZoom` |
+| Opening hours | `config/brand.ts` → `hours` |
+| Site photos (hero, Our Story, cooking strip), alt text and photo credits | `config/brand.ts` → `images` |
+| Headlines and text of each section (hero, story, menu, cooking, find us) | `config/content.ts` |
+| Menu items, Kannada names, photos & prices | **Admin dashboard at `/admin`** (no code editing needed) |
 
-Until a value is filled in, the site shows a tidy placeholder ("Coming Soon", "Number coming soon", etc.).
+Until a value is filled in, the site shows a tidy placeholder ("Exact spot announced soon", "Number coming soon", etc.).
 WhatsApp buttons work even before a number is set — WhatsApp opens with the message ready and asks who to send it to.
 
 Set `NEXT_PUBLIC_SITE_URL` (e.g. `https://yourdomain.in`) when deploying so SEO and social-share links are correct.
 
 ## Photos
 
-See [`public/images/README.md`](public/images/README.md) for file names and a shot list.
-Add a photo with the right name and it replaces the placeholder automatically on the next build.
+See [`public/images/README.md`](public/images/README.md) for file names, a shot list and where each photo comes from.
+Dish photos bundled with the site are stand-ins and show a small "Serving suggestion" note; upload your own photo for a dish
+in `/admin` and the note disappears. Free-licence photos are credited in the footer automatically.
 
 ## Structure
 
 ```
-app/            layout (fonts, SEO, structured data), page, share image, icon, sitemap, robots
-components/     Navbar, Hero, HeroScene, MenuSection, MenuCard, OurStory, WhyChooseUs, FindUs, Footer, FloatingWhatsApp
-components/ui/  Logo, Reveal (scroll animation), SectionHeading, SmartImage (photo/placeholder), BrandIcons
-config/brand.ts all editable content
-lib/            link builders (WhatsApp, tel, Maps) and image lookup
+app/                 layout (fonts, SEO), home page, privacy page, 404 page, share image, icon, sitemap, robots
+app/admin, app/api   the admin dashboard and its API (sign-in protected)
+components/sections/ Hero, Story, Menu, Cooking, FindUs — the chapters of the home page
+components/layout/   SiteHeader, SiteFooter, FloatingWhatsApp, SiteAnalytics
+components/menu/     DishEntry (also used by the admin preview), MenuShowcase, DishPhoto, PortionPicker, DietMark, SpiceMeter
+components/ui/       Wordmark, TileLine, SmartImage, MapFacade, BrandIcons, Logo
+config/brand.ts      brand, contact, location, hours, site photos and credits
+config/content.ts    the words on the site
+lib/                 menu loader, link builders (WhatsApp, tel, Maps), prices, photo helpers, database, auth
 ```

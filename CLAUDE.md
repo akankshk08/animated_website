@@ -3,14 +3,32 @@
 Follow the production-web-builder standards. The owner is not a programmer: you are responsible for security and quality by default.
 
 ## Map
-- Public site: `app/page.tsx` + `components/*` (design is final — don't restyle). Brand/contact/location: `config/brand.ts`.
-- Menu data: database, managed at `/admin`. Public menu reads it via `lib/data/menu.ts` → `components/MenuSection.tsx`/`MenuCard.tsx`.
-- Admin pages: `app/admin/(panel)/*` (each page calls `requireAdminPage()` itself — layouts alone do NOT protect pages in Next.js).
+- Public site: `app/page.tsx` assembles the chapters in `components/sections/*` (Hero, Story, Menu, Cooking, FindUs),
+  with `components/layout/*` (SiteHeader, SiteFooter, FloatingWhatsApp, SiteAnalytics) and `components/menu/*` (DishEntry, MenuShowcase, DishPhoto, PortionPicker, DietMark, SpiceMeter).
+- Words on the site: `config/content.ts`. Brand/contact/location/hours/site photos and photo credits: `config/brand.ts`.
+- Menu data: database, managed at `/admin`. Public menu reads it via `lib/data/menu.ts`. Dishes have an optional Kannada name (`name_kannada`).
+- Admin pages: `app/admin/(panel)/*` (each page calls `requireAdminPage()` itself — layouts alone do NOT protect pages in Next.js). The dish preview renders the public `DishEntry`, so keep them in sync.
 - Admin API: `app/api/admin/*`, always wrapped in `adminRoute()` (same-origin check + session check + safe errors).
 - Data access: `lib/data/*.ts`. Validation: `lib/admin/schemas.ts` (zod, `.strict()`, shared by forms and API).
 - Auth: `lib/auth/*` (scrypt hashes, random session tokens stored hashed, httpOnly cookie, DB-backed login rate limit).
 - Photos: `lib/storage.ts` (Vercel Blob if `BLOB_STORE_ID` (OIDC) or `BLOB_READ_WRITE_TOKEN`, else `UPLOAD_DIR` served by `app/media/[name]`). Uploads are re-encoded by sharp.
+  Bundled dish photos under `/images/` are stand-ins and show "Serving suggestion" (`lib/stand-in.ts`); uploaded photos never do.
+  Free-licence photos need a `credit` (author, licence, link, changes) — the footer lists credits for photos in use (`lib/photo-credits.ts`).
 - Schema: `lib/db/schema.ts` → `npm run db:generate` → migration in `drizzle/` → `npm run db:setup`.
+  `scripts/db-setup.ts` one-time steps only ever ADD (new dishes, empty Kannada names); never overwrite what the owner edited.
+- Privacy page: `app/privacy/page.tsx` — update it whenever a new third-party service is added.
+
+## Design system (approved Phase 1 proposal "Coast to Kerb")
+- Colours are Tailwind tokens in `app/globals.css`: kadai (charcoal), coco (ivory), leaf / leaf-deep (green), brass, chilli. Admin keeps its old tokens (forest, gold, cream…).
+  Chilli is for icons/dots only on dark grounds (`chilli-bright` for icons). Check WCAG AA contrast for any new text colour.
+- Fonts: Fraunces (`.display`, headlines, dish names, prices) and Anek Kannada (text, `.label` signboard labels, Kannada). Two families only.
+- Avoid template tells: no eyebrow label + line above every heading, no gold/italic word in every title, no centred everything, no glowing rounded cards, no icon-grid of generic claims.
+- One ornament only: the wave-and-tile line (`components/ui/TileLine.tsx`).
+- Never invent dishes, ingredients, prices, awards, history or claims. Draft copy must be marked for the owner to confirm.
+
+## Motion (Phase 3 — after owner approval)
+- GSAP + ScrollTrigger + Lenis, following the approved storyboard. Everything must respect `prefers-reduced-motion` and must never hide content if JavaScript fails.
+- Elements prepared for motion: hero `data-hero-photo`, story `data-ink`, menu `[data-dish-index]`.
 
 ## Security (never break)
 - No secrets in client code; `NEXT_PUBLIC_*` only for public values.
@@ -23,5 +41,5 @@ Follow the production-web-builder standards. The owner is not a programmer: you 
 ## Workflow
 - Smallest change; touch only needed files. Destructive schema changes: stop and explain.
 - Run before pushing: `npx tsc --noEmit`, `npm test`, `npm run build && npm run test:api`.
-- Add/adjust tests in `tests/` for every new route (401, validation 400, happy path).
+- Add/adjust tests in `tests/` for every new route or field (401, validation 400, happy path).
 - Explain changes to the owner in plain English.

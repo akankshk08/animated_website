@@ -1,7 +1,27 @@
 @import "tailwindcss";
 
 @theme {
-  /* Palette */
+  /* ── Public site palette: every colour comes from the coastal kitchen ──
+     Contrast checked (WCAG AA): coco on kadai 15.9:1, coco on leaf 11.4:1,
+     ash on kadai 7.5:1, brass on kadai 7.5:1, kadai on brass 7.5:1,
+     smoke on coco 5.9:1, brass-deep on coco 5.6:1. Chilli is for icons/dots only on dark. */
+  --color-kadai: #121411; /* iron kadai charcoal — main dark ground */
+  --color-kadai-2: #1a1d19; /* raised dark surface */
+  --color-kadai-3: #23271f;
+  --color-leaf: #173528; /* banana leaf — the menu chapter */
+  --color-leaf-deep: #0f2419; /* footer and deep surfaces */
+  --color-leaf-2: #21463a; /* lines and hover on leaf */
+  --color-coco: #f3ede1; /* coconut ivory — light chapters, text on dark */
+  --color-paper: #eae2d1; /* ivory surface */
+  --color-brass: #c2a066; /* brass — actions, fine lines, labels on dark */
+  --color-brass-soft: #d3b47c; /* brass hover */
+  --color-brass-deep: #765828; /* brass for text on ivory */
+  --color-chilli: #b5382a; /* Byadgi chilli — tiny accents only */
+  --color-chilli-bright: #e0664f; /* chilli for icons on dark grounds (3.9:1 on leaf, 5.5:1 on kadai) */
+  --color-ash: #a8a596; /* secondary text on dark */
+  --color-smoke: #5c5b52; /* secondary text on ivory */
+
+  /* ── Admin dashboard palette (unchanged) ── */
   --color-forest: #101b12;
   --color-forest-2: #192719;
   --color-card: #263326;
@@ -13,13 +33,13 @@
   --color-ink: #0a120b;
 
   /* Typography (variables are set by next/font in app/layout.tsx) */
-  --font-serif: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
-  --font-sans: var(--font-inter), Inter, system-ui, sans-serif;
+  --font-serif: var(--font-fraunces), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-anek), system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 
   --shadow-soft: 0 30px 60px -30px rgb(0 0 0 / 0.65);
-  --shadow-gold: 0 0 0 1px rgb(215 182 106 / 0.35), 0 24px 48px -24px rgb(215 182 106 / 0.25);
 
   --ease-elegant: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-curtain: cubic-bezier(0.65, 0, 0.35, 1);
 }
 
 @layer base {
@@ -35,8 +55,8 @@
   }
 
   body {
-    background-color: var(--color-forest);
-    color: var(--color-cream);
+    background-color: var(--color-kadai);
+    color: var(--color-coco);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -44,23 +64,165 @@
   }
 
   ::selection {
-    background: rgb(215 182 106 / 0.35);
-    color: var(--color-cream);
+    background: rgb(194 160 102 / 0.4);
+    color: var(--color-coco);
   }
 
   section[id] {
-    scroll-margin-top: 5rem;
+    scroll-margin-top: 4.5rem;
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-gold);
+    outline: 2px solid var(--color-brass);
     outline-offset: 3px;
     border-radius: 2px;
+  }
+
+  /* On ivory chapters, focus rings use the deep brass so they stay visible. */
+  .on-ivory :focus-visible {
+    outline-color: var(--color-brass-deep);
+  }
+
+  [lang="kn"] {
+    /* Kannada script needs a little more line height than Latin. */
+    line-height: 1.45;
   }
 }
 
 @layer components {
-  /* Small spaced uppercase label above headings */
+  /* ── Public site ── */
+
+  /* Big serif statements: Fraunces with a softened, more edible shape. */
+  .display {
+    font-family: var(--font-serif);
+    font-weight: 600;
+    font-variation-settings: "SOFT" 50;
+    letter-spacing: -0.03em;
+    line-height: 0.95;
+    text-wrap: balance;
+  }
+
+  /* Condensed signboard labels for navigation, buttons and small tags. */
+  .label {
+    font-family: var(--font-sans);
+    font-stretch: 75%;
+    font-weight: 600;
+    font-size: 0.875rem;
+    line-height: 1.1;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .btn {
+    display: inline-flex;
+    min-height: 3rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.625rem;
+    border-radius: 9999px;
+    padding: 0.875rem 1.6rem;
+    font-family: var(--font-sans);
+    font-stretch: 75%;
+    font-weight: 600;
+    font-size: 0.9375rem;
+    line-height: 1;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    transition:
+      background-color 0.3s ease,
+      color 0.3s ease,
+      border-color 0.3s ease,
+      transform 0.3s var(--ease-elegant);
+  }
+
+  .btn:active {
+    transform: scale(0.97);
+  }
+
+  /* Compact size for the navigation bar. */
+  .btn-sm {
+    min-height: 2.75rem;
+    padding: 0.7rem 1.2rem;
+    font-size: 0.875rem;
+  }
+
+  .btn-primary {
+    background: var(--color-brass);
+    color: var(--color-kadai);
+  }
+
+  .btn-primary:hover {
+    background: var(--color-brass-soft);
+  }
+
+  /* Outline button on dark grounds. */
+  .btn-outline {
+    border: 1px solid rgb(243 237 225 / 0.42);
+    color: var(--color-coco);
+  }
+
+  .btn-outline:hover {
+    border-color: var(--color-coco);
+    background: var(--color-coco);
+    color: var(--color-kadai);
+  }
+
+  /* Outline button on ivory grounds. */
+  .btn-outline-ink {
+    border: 1px solid rgb(18 20 17 / 0.45);
+    color: var(--color-kadai);
+  }
+
+  .btn-outline-ink:hover {
+    border-color: var(--color-kadai);
+    background: var(--color-kadai);
+    color: var(--color-coco);
+  }
+
+  /* Solid dark button on ivory grounds. */
+  .btn-ink {
+    background: var(--color-kadai);
+    color: var(--color-coco);
+  }
+
+  .btn-ink:hover {
+    background: var(--color-leaf);
+  }
+
+  /* Fine film grain over dark photographic areas. */
+  .grain::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.06;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  }
+
+  /* The wave-and-tile divider: a row of fine arches drawn in the current text colour. */
+  .tile-line {
+    background-color: currentColor;
+    -webkit-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='28' height='14' viewBox='0 0 28 14'><path d='M2 13.5C2 6 26 6 26 13.5' fill='none' stroke='black' stroke-width='1.2'/></svg>") 0 0 / 28px 14px repeat-x;
+    mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='28' height='14' viewBox='0 0 28 14'><path d='M2 13.5C2 6 26 6 26 13.5' fill='none' stroke='black' stroke-width='1.2'/></svg>") 0 0 / 28px 14px repeat-x;
+  }
+
+  /* Horizontal photo rows that scroll sideways with touch or trackpad. */
+  .snap-row {
+    scroll-snap-type: x mandatory;
+    scrollbar-width: thin;
+    scrollbar-color: rgb(194 160 102 / 0.5) transparent;
+    overscroll-behavior-x: contain;
+  }
+
+  .snap-row > * {
+    scroll-snap-align: start;
+  }
+
+  /* ── Admin dashboard (unchanged) ── */
+
+  /* Small spaced uppercase label above admin headings */
   .eyebrow {
     font-family: var(--font-sans);
     font-size: 0.72rem;
@@ -70,56 +232,8 @@
     color: var(--color-gold);
   }
 
-  .gold-text {
-    background: linear-gradient(180deg, #f3dfa8 0%, #d7b66a 55%, #b8964f 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
-
   .hairline {
     height: 1px;
     background: linear-gradient(90deg, transparent, rgb(215 182 106 / 0.55), transparent);
   }
-
-  /* Fine film grain over dark surfaces */
-  .grain::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    opacity: 0.07;
-    mix-blend-mode: overlay;
-    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
-  }
-}
-
-/* Gentle flicker for the hero's festoon lights */
-@keyframes bulb-flicker {
-  0%, 100% { opacity: 1; }
-  45% { opacity: 0.82; }
-  50% { opacity: 0.55; }
-  55% { opacity: 0.9; }
-}
-
-.hero-bulb {
-  animation: bulb-flicker 7s ease-in-out infinite;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hero-bulb { animation: none; }
-}
-
-/* Ingredient ticker */
-@keyframes marquee {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
-}
-
-.marquee {
-  animation: marquee 45s linear infinite;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .marquee { animation: none; }
 }

@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Pencil } from "lucide-react";
 import { loadProductOr404 } from "@/lib/admin/load-product";
-import MenuCard from "@/components/MenuCard";
+import DishEntry from "@/components/menu/DishEntry";
 import PageHeader from "@/components/admin/PageHeader";
 import { Badge, Card } from "@/components/admin/ui";
 
@@ -20,6 +20,7 @@ export default async function PreviewProductPage({ params }: { params: Promise<{
     slug: p.slug,
     name: p.name,
     subtitle: p.subtitle,
+    nameKannada: p.nameKannada,
     shortDescription: p.shortDescription,
     imageUrl: p.imageUrl,
     imageAlt: p.imageAlt,
@@ -27,6 +28,7 @@ export default async function PreviewProductPage({ params }: { params: Promise<{
     spiceLevel: p.spiceLevel,
     isFeatured: p.isFeatured,
     isAvailable: p.isAvailable,
+    category: p.category ? { name: p.category.name } : null,
     variants: p.variants,
   };
 
@@ -48,8 +50,8 @@ export default async function PreviewProductPage({ params }: { params: Promise<{
       </div>
 
       <div className="grid gap-8 lg:grid-cols-[minmax(0,24rem)_1fr]">
-        <div className="bg-forest-2 p-1">
-          <MenuCard item={card} image={{ src: p.imageUrl ?? "", alt: p.imageAlt || p.name, brief: "", file: p.imageUrl }} index={0} />
+        <div className="rounded-[10px] bg-leaf p-6 text-coco sm:p-8">
+          <DishEntry item={card} index={0} photo="always" />
         </div>
         <div className="flex flex-col gap-6">
           <Card>

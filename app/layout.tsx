@@ -1,25 +1,29 @@
 import type { Metadata, Viewport } from "next";
-import { Cormorant_Garamond, Inter } from "next/font/google";
+import { Anek_Kannada, Fraunces } from "next/font/google";
 import { brand } from "@/config/brand";
+import SiteAnalytics from "@/components/layout/SiteAnalytics";
 import "./globals.css";
 
-const cormorant = Cormorant_Garamond({
+/** Display face: headlines, dish names, prices. Variable, with the soft and optical-size axes. */
+const fraunces = Fraunces({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
   style: ["normal", "italic"],
-  variable: "--font-cormorant",
+  axes: ["SOFT", "opsz"],
+  variable: "--font-fraunces",
   display: "swap",
 });
 
-const inter = Inter({
+/** Text face: body, labels, buttons, and Kannada dish names (Kannada glyphs load only when used). */
+const anek = Anek_Kannada({
   subsets: ["latin"],
-  variable: "--font-inter",
+  axes: ["wdth"],
+  variable: "--font-anek",
   display: "swap",
 });
 
 const title = `${brand.name} — Coastal Karnataka Food Truck in Bangalore`;
 const description =
-  "Authentic coastal Karnataka and Mangalorean street food in Bangalore. Chicken Sukka, Kori Rotti, Mushroom Biryani and more — freshly prepared from our food truck. Order on WhatsApp.";
+  "Authentic Mangalorean and coastal Karnataka street food in Bangalore. Chicken Sukka, Kori Rotti, Neer Dose, Mangalorean Chicken Chilli and more — freshly prepared from our food truck. Order on WhatsApp.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(brand.siteUrl),
@@ -32,9 +36,11 @@ export const metadata: Metadata = {
     "food truck Bangalore",
     "Chicken Sukka",
     "Kori Rotti",
+    "Neer Dose",
+    "Mangalorean Chicken Chilli",
     "Mushroom Biryani",
     "Mangalorean street food",
-    "Udupi Mangalore cuisine",
+    "Kudla food",
   ],
   alternates: { canonical: "/" },
   openGraph: {
@@ -56,7 +62,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#101B12",
+  themeColor: "#121411",
   colorScheme: "dark",
   width: "device-width",
   initialScale: 1,
@@ -64,15 +70,17 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-IN" className={`${cormorant.variable} ${inter.variable}`}>
-      <body className="min-h-screen overflow-x-hidden">
+    <html lang="en-IN" className={`${fraunces.variable} ${anek.variable}`}>
+      <body className="min-h-screen overflow-x-clip">
         <a
           href="#main"
-          className="sr-only z-[100] rounded-full bg-gold px-5 py-3 text-sm font-semibold text-forest focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
+          className="label sr-only z-[100] rounded-full bg-brass px-5 py-3 text-kadai focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
         >
           Skip to content
         </a>
         {children}
+        {/* Cookie-free visit counts, only on the live site (Vercel). See /privacy. */}
+        {process.env.VERCEL ? <SiteAnalytics /> : null}
       </body>
     </html>
   );

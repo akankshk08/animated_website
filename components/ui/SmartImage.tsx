@@ -9,62 +9,37 @@ type Props = {
   className?: string;
   /** Short label shown in the placeholder, e.g. the dish name. */
   label?: string;
-  /** Tone of the placeholder's glow. */
-  tone?: "ember" | "leaf" | "gold";
-  /** Show the photographer's brief inside the placeholder. */
-  showBrief?: boolean;
+  /** Where the photo sits inside its frame, e.g. "50% 40%". */
+  position?: string;
+  /** Placeholder ground: dark (for dark chapters) or leaf. */
+  tone?: "dark" | "leaf";
 };
 
-const TONES = {
-  ember: "radial-gradient(120% 90% at 30% 85%, rgb(148 62 28 / 0.55), transparent 60%), radial-gradient(90% 70% at 80% 10%, rgb(215 182 106 / 0.28), transparent 60%)",
-  leaf: "radial-gradient(120% 90% at 75% 85%, rgb(70 104 58 / 0.6), transparent 60%), radial-gradient(90% 70% at 20% 10%, rgb(215 182 106 / 0.22), transparent 60%)",
-  gold: "radial-gradient(110% 90% at 50% 100%, rgb(215 182 106 / 0.35), transparent 60%), radial-gradient(80% 60% at 15% 0%, rgb(120 82 36 / 0.45), transparent 65%)",
+const GROUNDS = {
+  dark: "radial-gradient(120% 90% at 30% 85%, rgb(148 62 28 / 0.45), transparent 60%), linear-gradient(160deg, #23271f 0%, #121411 100%)",
+  leaf: "radial-gradient(120% 90% at 30% 85%, rgb(148 62 28 / 0.4), transparent 60%), linear-gradient(160deg, #21463a 0%, #0f2419 100%)",
 };
 
 /**
- * Renders the configured photo when it exists in /public/images,
- * otherwise a premium, clearly-labelled placeholder (never a cartoon).
- * The image zooms gently when a parent with the `group` class is hovered.
+ * Shows the configured photo when it exists in /public/images,
+ * otherwise a calm, clearly-labelled placeholder (never a cartoon or fake food).
  */
-export function SmartImage({ image, sizes, priority, className = "", label, tone = "gold", showBrief = false }: Props) {
+export function SmartImage({ image, sizes, priority, className = "", label, position = "50% 50%", tone = "dark" }: Props) {
   if (image.file) {
     return (
       <div className={`relative overflow-hidden ${className}`}>
-        <Image
-          src={image.file}
-          alt={image.alt}
-          fill
-          sizes={sizes}
-          priority={priority}
-          quality={82}
-          className="object-cover transition-transform duration-[1400ms] ease-[var(--ease-elegant)] group-hover:scale-[1.06]"
-        />
+        <Image src={image.file} alt={image.alt} fill sizes={sizes} priority={priority} quality={82} className="object-cover" style={{ objectPosition: position }} />
       </div>
     );
   }
 
   return (
-    <div
-      role="img"
-      aria-label={`${image.alt} (photograph coming soon)`}
-      className={`grain relative isolate overflow-hidden bg-card ${className}`}
-    >
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 transition-transform duration-[1400ms] ease-[var(--ease-elegant)] group-hover:scale-[1.06]"
-        style={{ background: `${TONES[tone]}, linear-gradient(160deg, #1d2b1e 0%, #121d13 100%)` }}
-      />
-      {/* Fine inner frame */}
-      <div aria-hidden="true" className="absolute inset-3 rounded-[inherit] border border-gold/15" />
-      <div className="relative flex h-full flex-col items-center justify-center gap-3 p-8 text-center">
-        <span className="flex h-11 w-11 items-center justify-center rounded-full border border-gold/40 text-gold/90">
-          <Camera size={18} strokeWidth={1.4} aria-hidden="true" />
-        </span>
-        {label && <span className="font-serif text-2xl italic text-cream/90">{label}</span>}
-        <span className="text-[0.62rem] uppercase tracking-[0.32em] text-gold/70">Photograph coming soon</span>
-        {showBrief && (
-          <span className="mt-1 max-w-xs text-xs leading-relaxed text-sand/50">{image.brief}</span>
-        )}
+    <div role="img" aria-label={`${image.alt} (photograph coming soon)`} className={`relative isolate overflow-hidden ${className}`} style={{ background: GROUNDS[tone] }}>
+      <div aria-hidden="true" className="absolute inset-3 rounded-[inherit] border border-brass/25" />
+      <div className="relative flex h-full flex-col items-center justify-center gap-3 p-6 text-center text-coco">
+        <Camera size={20} strokeWidth={1.4} aria-hidden="true" className="text-brass" />
+        {label && <span className="font-serif text-2xl italic">{label}</span>}
+        <span className="text-sm text-brass">Photograph coming soon</span>
       </div>
     </div>
   );
