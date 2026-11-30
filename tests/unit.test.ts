@@ -78,3 +78,13 @@ test("product validation accepts a normal dish and rejects bad input", () => {
   assert.deepEqual(bad.error.issues[0].path, ["variants", 0, "pricePaise"]);
   assert.ok(!ProductInput.safeParse({ ...validProduct, imageUrl: "https://evil.example.com/a.jpg" }).success);
 });
+
+test("an optional Kannada name is accepted, trimmed and length-limited", () => {
+  const ok = ProductInput.safeParse({ ...validProduct, nameKannada: "  ಚಿಕನ್ ಸುಕ್ಕ  " });
+  assert.ok(ok.success);
+  assert.equal(ok.data.nameKannada, "ಚಿಕನ್ ಸುಕ್ಕ");
+  const blank = ProductInput.safeParse({ ...validProduct, nameKannada: "" });
+  assert.ok(blank.success);
+  assert.equal(blank.data.nameKannada, null, "an empty Kannada name is stored as no name");
+  assert.ok(!ProductInput.safeParse({ ...validProduct, nameKannada: "ಕ".repeat(81) }).success);
+});

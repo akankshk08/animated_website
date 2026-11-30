@@ -14,6 +14,8 @@ export type MenuCardProduct = {
   slug: string;
   name: string;
   subtitle: string | null;
+  /** Dish name in Kannada script, shown above the English name when set. */
+  nameKannada: string | null;
   shortDescription: string;
   imageUrl: string | null;
   imageAlt: string | null;
@@ -21,6 +23,7 @@ export type MenuCardProduct = {
   spiceLevel: number;
   isFeatured: boolean;
   isAvailable: boolean;
+  category: { name: string } | null;
   variants: MenuCardPortion[];
 };
 

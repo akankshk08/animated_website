@@ -33,6 +33,7 @@ const publicPage = async () => (await fetch(BASE + "/")).text();
 const dish = (over = {}) => ({
   name: "Test Prawn Ghee Roast",
   subtitle: "Kundapur style",
+  nameKannada: "ಪ್ರಾನ್ಸ್ ಘೀ ರೋಸ್ಟ್",
   shortDescription: "Juicy prawns tossed in a fiery ghee roast masala.",
   description: "Made with Byadgi chillies and ghee.",
   categoryId: null,
@@ -108,6 +109,9 @@ test("product validation: extra fields, bad prices, foreign photo URLs", async (
   assert.equal(badPrice.status, 400);
   assert.ok(badPrice.data.fieldErrors["variants.0.pricePaise"], "error points at the exact portion price");
   assert.equal((await api("/api/admin/products", { method: "POST", json: dish({ imageUrl: "https://evil.example.com/x.jpg" }) })).status, 400);
+  const longKannada = await api("/api/admin/products", { method: "POST", json: dish({ nameKannada: "ಕ".repeat(81) }) });
+  assert.equal(longKannada.status, 400);
+  assert.ok(longKannada.data.fieldErrors.nameKannada, "error points at the Kannada name");
   assert.equal((await api("/api/admin/products", { method: "POST", json: dish({ categoryId: 99999 }) })).status, 400);
 });
 
@@ -148,6 +152,7 @@ test("add product with photo and three portions → appears on the public menu",
 
   const html = await publicPage();
   assert.ok(html.includes("Test Prawn Ghee Roast"));
+  assert.ok(html.includes("ಪ್ರಾನ್ಸ್ ಘೀ ರೋಸ್ಟ್"), "the Kannada name is shown");
   assert.ok(html.includes("₹180") && html.includes("₹340") && html.includes("₹650"));
   assert.ok(html.includes(encodeURIComponent("Hello! I am interested in ordering Test Prawn Ghee Roast (Small, 250 g), priced at ₹180.")), "WhatsApp link carries the selected portion");
   assert.ok(html.includes(encodeURIComponent(photoUrl).replace(/%2F/g, "%2F")) || html.includes(photoUrl), "uploaded photo is used");
@@ -208,11 +213,15 @@ test("deleting a dish removes it, its portions and its photo", async () => {
   assert.equal((await api("/api/admin/products/abc")).status, 404);
 });
 
-test("the original three dishes were imported and are still on the menu", async () => {
+test("the original three dishes and the two added ones are on the menu, with Kannada names", async () => {
   const html = await publicPage();
-  for (const name of ["Chicken Sukka", "Chicken Gravy with Kori Rotti", "Mushroom Biryani"]) assert.ok(html.includes(name), name);
+  for (const name of ["Chicken Sukka", "Chicken Gravy with Kori Rotti", "Mushroom Biryani", "Neer Dose", "Mangalorean Chicken Chilli"]) {
+    assert.ok(html.includes(name), name);
+  }
+  for (const kn of ["ಚಿಕನ್ ಸುಕ್ಕ", "ಕೋರಿ ರೊಟ್ಟಿ", "ನೀರ್ ದೋಸೆ"]) assert.ok(html.includes(kn), kn);
   assert.ok(html.includes("Signature Speciality"));
-  assert.ok(html.includes("Coming Soon"), "no portions yet → Coming Soon, as before");
+  assert.ok(html.includes("Price coming soon"), "no portions yet → price coming soon");
+  assert.ok(html.includes("Serving suggestion"), "bundled stand-in photos are labelled");
 });
 
 test("sign out ends the session", async () => {

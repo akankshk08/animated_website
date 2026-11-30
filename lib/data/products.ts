@@ -20,6 +20,7 @@ export async function getPublishedMenu() {
       name: true,
       slug: true,
       subtitle: true,
+      nameKannada: true,
       shortDescription: true,
       imageUrl: true,
       imageAlt: true,
@@ -29,6 +30,7 @@ export async function getPublishedMenu() {
       isAvailable: true,
     },
     with: {
+      category: { columns: { name: true } },
       variants: {
         orderBy: [asc(productVariants.sortOrder), asc(productVariants.id)],
         columns: { id: true, portionName: true, quantity: true, unit: true, pricePaise: true, description: true, isAvailable: true },
@@ -132,6 +134,7 @@ function productValues(input: ProductInputType) {
   return {
     name: input.name,
     subtitle: input.subtitle,
+    nameKannada: input.nameKannada,
     shortDescription: input.shortDescription,
     description: input.description,
     imageUrl: input.imageUrl,

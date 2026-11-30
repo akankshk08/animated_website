@@ -31,6 +31,8 @@ export const products = sqliteTable(
     slug: text("slug").notNull(),
     /** Optional second line under the name, e.g. "Mangalorean dry roast". */
     subtitle: text("subtitle"),
+    /** Optional dish name in Kannada script, e.g. "ಚಿಕನ್ ಸುಕ್ಕ". */
+    nameKannada: text("name_kannada"),
     shortDescription: text("short_description").notNull(),
     description: text("description").notNull().default(""),
     imageUrl: text("image_url"),

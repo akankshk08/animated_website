@@ -31,6 +31,7 @@ export default async function EditProductPage({ params }: { params: Promise<{ id
           id: product.id,
           name: product.name,
           subtitle: product.subtitle,
+          nameKannada: product.nameKannada,
           shortDescription: product.shortDescription,
           description: product.description,
           categoryId: product.categoryId,

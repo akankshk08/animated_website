@@ -14,6 +14,7 @@ export type ProductFormInitial = {
   id: number;
   name: string;
   subtitle: string | null;
+  nameKannada: string | null;
   shortDescription: string;
   description: string;
   categoryId: number | null;
@@ -32,6 +33,7 @@ export type ProductFormInitial = {
 type Draft = {
   name: string;
   subtitle: string;
+  nameKannada: string;
   shortDescription: string;
   description: string;
   categoryId: string;
@@ -53,6 +55,7 @@ function toDraft(p?: ProductFormInitial): Draft {
   return {
     name: p?.name ?? "",
     subtitle: p?.subtitle ?? "",
+    nameKannada: p?.nameKannada ?? "",
     shortDescription: p?.shortDescription ?? "",
     description: p?.description ?? "",
     categoryId: p?.categoryId ? String(p.categoryId) : "",
@@ -99,6 +102,7 @@ function toInput(d: Draft): { input: unknown; priceErrors: Record<string, string
     input: {
       name: d.name,
       subtitle: d.subtitle,
+      nameKannada: d.nameKannada,
       shortDescription: d.shortDescription,
       description: d.description,
       categoryId: d.categoryId ? Number(d.categoryId) : null,
@@ -220,6 +224,9 @@ export default function ProductForm({ categories, initial }: { categories: { id:
           </Field>
           <Field id="subtitle" label="Subtitle (optional)" hint='Shown under the name, e.g. "Mangalorean dry roast".' error={err("subtitle")}>
             <input id="subtitle" value={draft.subtitle} onChange={(e) => set("subtitle", e.target.value)} className={inputClass} />
+          </Field>
+          <Field id="nameKannada" label="Name in Kannada (optional)" hint='Shown above the dish name, e.g. "ಚಿಕನ್ ಸುಕ್ಕ".' error={err("nameKannada")}>
+            <input id="nameKannada" lang="kn" value={draft.nameKannada} onChange={(e) => set("nameKannada", e.target.value)} className={inputClass} aria-invalid={!!err("nameKannada")} />
           </Field>
           <div className="md:col-span-2">
             <Field id="shortDescription" label="Short description" required hint={`Shown on the menu card. ${draft.shortDescription.length}/300`} error={err("shortDescription")}>

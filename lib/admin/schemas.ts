@@ -59,6 +59,7 @@ export const ProductInput = z
   .object({
     name: z.string().trim().min(2, "Enter the dish name.").max(80, "Dish name can be at most 80 characters."),
     subtitle: optionalText(80, "Subtitle"),
+    nameKannada: optionalText(80, "Kannada name"),
     shortDescription: z
       .string()
       .trim()
