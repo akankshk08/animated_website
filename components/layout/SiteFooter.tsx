@@ -105,7 +105,7 @@ export default function SiteFooter({ menu }: { menu: MenuCardProduct[] | null })
           </div>
         </div>
 
-        <p aria-hidden="true" className="display mt-20 whitespace-nowrap text-[clamp(2.1rem,11.3vw,10.3rem)] leading-[0.85] tracking-[-0.04em] text-coco sm:mt-28">
+        <p aria-hidden="true" data-wordmark className="display mt-20 whitespace-nowrap text-[clamp(2.1rem,11.3vw,10.3rem)] leading-[0.85] tracking-[-0.04em] text-coco sm:mt-28">
           {brand.wordmark}
         </p>
 

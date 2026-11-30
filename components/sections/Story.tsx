@@ -8,7 +8,7 @@ export default function Story() {
   const small = resolveImage(storyContent.photos.small);
 
   return (
-    <section id="story" aria-labelledby="story-heading" className="on-ivory relative bg-coco text-kadai">
+    <section id="story" aria-labelledby="story-heading" className="on-ivory relative z-10 bg-coco text-kadai">
       <div className="mx-auto max-w-[1400px] px-5 py-24 sm:px-8 sm:py-32 lg:px-12 lg:py-40">
         <p data-ink className="display max-w-[24ch] text-[clamp(2rem,4.6vw,4.25rem)] leading-[1.06]">
           {storyContent.statement}
@@ -16,19 +16,22 @@ export default function Story() {
 
         <div className="mt-20 grid gap-20 lg:mt-32 lg:grid-cols-12 lg:gap-10">
           <div className="relative pb-[14%] lg:col-span-6 lg:pb-[10%]">
+            <div data-depth="-0.08" className="w-[84%] sm:w-[76%]">
             <SmartImage
               image={main}
               sizes="(min-width: 1024px) 36vw, 80vw"
               position="50% 45%"
-              className="aspect-[4/5] w-[84%] rounded-[6px] sm:w-[76%]"
+              className="aspect-[4/5] w-full rounded-[6px]"
+              curtain
             />
-            <div className="absolute bottom-0 right-0 w-[46%] rounded-[8px] bg-coco p-[10px]">
-              <SmartImage image={small} sizes="(min-width: 1024px) 18vw, 44vw" className="aspect-square w-full rounded-[6px]" />
+            </div>
+            <div data-depth="0.1" className="absolute bottom-0 right-0 w-[46%] rounded-[8px] bg-coco p-[10px]">
+              <SmartImage image={small} sizes="(min-width: 1024px) 18vw, 44vw" className="aspect-square w-full rounded-[6px]" curtain />
             </div>
           </div>
 
           <div className="lg:col-span-5 lg:col-start-8 lg:self-center">
-            <h2 id="story-heading" className="display text-[clamp(2.5rem,5vw,4.5rem)]">
+            <h2 id="story-heading" data-rise className="display text-[clamp(2.5rem,5vw,4.5rem)]">
               {storyContent.heading.map((line) => (
                 <span key={line} className="block">
                   {line}

@@ -15,7 +15,7 @@ export default function Menu({ items }: { items: MenuCardProduct[] | null }) {
       <TileLine className="text-brass/45" />
       <div className="mx-auto max-w-[1400px] px-5 pb-24 pt-20 sm:px-8 sm:pb-32 sm:pt-28 lg:px-12">
         <header className="grid gap-8 lg:grid-cols-2 lg:items-end lg:gap-16 xl:gap-24">
-          <h2 id="menu-heading" className="display text-[clamp(3rem,7vw,6.5rem)]">
+          <h2 id="menu-heading" data-rise className="display text-[clamp(3rem,7vw,6.5rem)]">
             {menuContent.heading}
           </h2>
           <div className="lg:pb-2">

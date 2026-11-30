@@ -72,6 +72,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en-IN" className={`${fraunces.variable} ${anek.variable}`}>
       <body className="min-h-screen overflow-x-clip">
+        {/* Opening scene: hide the hero's parts until the animation takes over (home page, first view per visit,
+            motion allowed). A 3.5 s safety switch shows everything if the animation code never runs. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var d=document.documentElement;if(location.pathname!=="/"||matchMedia("(prefers-reduced-motion: reduce)").matches||sessionStorage.getItem("yck-intro-seen"))return;d.classList.add("intro-pending");setTimeout(function(){d.classList.remove("intro-pending")},3500)}catch(e){}})();`,
+          }}
+        />
         <a
           href="#main"
           className="label sr-only z-[100] rounded-full bg-brass px-5 py-3 text-kadai focus:not-sr-only focus:fixed focus:left-4 focus:top-4"

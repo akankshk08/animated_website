@@ -12,7 +12,17 @@ import { DishPhoto } from "./DishPhoto";
  */
 export default function MenuShowcase({ items }: { items: MenuCardProduct[] }) {
   const [active, setActive] = useState(0);
+  const [previous, setPrevious] = useState(-1);
+  const activeRef = useRef(0);
   const listRef = useRef<HTMLDivElement>(null);
+
+  /** Bring dish i into the frame: its photo wipes up over the one before it. */
+  const show = (i: number) => {
+    if (i === activeRef.current) return;
+    setPrevious(activeRef.current);
+    activeRef.current = i;
+    setActive(i);
+  };
 
   useEffect(() => {
     const entries = listRef.current?.querySelectorAll<HTMLElement>("[data-dish-index]");
@@ -20,16 +30,17 @@ export default function MenuShowcase({ items }: { items: MenuCardProduct[] }) {
     const observer = new IntersectionObserver(
       (seen) => {
         for (const entry of seen) {
-          if (entry.isIntersecting) setActive(Number(entry.target.getAttribute("data-dish-index")));
+          if (entry.isIntersecting) show(Number(entry.target.getAttribute("data-dish-index")));
         }
       },
       { rootMargin: "-45% 0px -50% 0px" }
     );
     entries.forEach((el) => observer.observe(el));
     return () => observer.disconnect();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [items.length]);
 
-  const pick = (i: number) => () => setActive(i);
+  const pick = (i: number) => () => show(i);
 
   return (
     <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-16 xl:gap-24">
@@ -38,7 +49,16 @@ export default function MenuShowcase({ items }: { items: MenuCardProduct[] }) {
         <div className="sticky top-24 h-[min(80svh,780px)]">
           <div className="relative h-full overflow-hidden rounded-[10px] bg-leaf-deep">
             {items.map((item, i) => (
-              <div key={item.id} className={`absolute inset-0 ${i === active ? "opacity-100" : "opacity-0"}`}>
+              <div
+                key={item.id}
+                className={`absolute inset-0 transition-[clip-path] duration-[950ms] ease-[var(--ease-curtain)] motion-reduce:transition-none [&_img]:transition-transform [&_img]:duration-[1500ms] ${
+                  i === active
+                    ? "z-20 [clip-path:inset(0_0_0_0)] [&_img]:scale-100"
+                    : i === previous
+                      ? "z-10 [clip-path:inset(0_0_0_0)]"
+                      : "z-0 [clip-path:inset(100%_0_0_0)] [&_img]:scale-[1.1]"
+                }`}
+              >
                 <DishPhoto
                   url={item.imageUrl}
                   alt=""
@@ -49,8 +69,8 @@ export default function MenuShowcase({ items }: { items: MenuCardProduct[] }) {
                 />
               </div>
             ))}
-            <div className="pointer-events-none absolute inset-3 z-10 rounded-[4px] border border-brass/50" />
-            <p className="absolute left-6 top-6 z-10 rounded-full bg-leaf-deep/80 px-3 py-1 text-sm text-coco">
+            <div className="pointer-events-none absolute inset-3 z-30 rounded-[4px] border border-brass/50" />
+            <p className="absolute left-6 top-6 z-30 rounded-full bg-leaf-deep/80 px-3 py-1 text-sm text-coco">
               {active + 1} / {items.length}
             </p>
           </div>

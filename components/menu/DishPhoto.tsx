@@ -10,13 +10,15 @@ type Props = {
   soldOut?: boolean;
   priority?: boolean;
   className?: string;
+  /** Reveal with the curtain animation when scrolled into view. */
+  curtain?: boolean;
 };
 
 /**
  * A dish photo, or a calm placeholder while the dish has none. Bundled stand-in photos
  * carry a small "Serving suggestion" note so visitors aren't misled.
  */
-export function DishPhoto({ url, alt, name, sizes, soldOut = false, priority, className = "" }: Props) {
+export function DishPhoto({ url, alt, name, sizes, soldOut = false, priority, className = "", curtain = false }: Props) {
   if (!url) {
     return (
       <div
@@ -36,8 +38,8 @@ export function DishPhoto({ url, alt, name, sizes, soldOut = false, priority, cl
   }
 
   return (
-    <div className={`relative overflow-hidden ${className}`}>
-      <Image src={url} alt={alt} fill sizes={sizes} priority={priority} quality={82} className={`object-cover ${soldOut ? "grayscale-[0.7]" : ""}`} />
+    <div data-curtain={curtain ? "" : undefined} className={`relative overflow-hidden ${className}`}>
+      <Image src={url} alt={alt} fill sizes={sizes} priority={priority} quality={82} className={`object-cover transition-transform duration-[1200ms] ease-[var(--ease-elegant)] group-hover:scale-[1.04] ${soldOut ? "grayscale-[0.7]" : ""}`} />
       {isStandInDishPhoto(url) && (
         <span className="absolute bottom-3 right-3 rounded-full bg-kadai/80 px-3 py-1 text-[0.8125rem] text-coco">{STAND_IN_LABEL}</span>
       )}

@@ -63,7 +63,7 @@ export default function FindUs() {
     <section id="find-us" aria-labelledby="find-heading" className="on-ivory relative bg-coco text-kadai">
       <div className="mx-auto max-w-[1400px] px-5 py-24 sm:px-8 sm:py-32 lg:px-12">
         <header className="grid gap-6 lg:grid-cols-2 lg:items-end lg:gap-16">
-          <h2 id="find-heading" className="display text-[clamp(2.75rem,6vw,5.5rem)]">
+          <h2 id="find-heading" data-rise className="display text-[clamp(2.75rem,6vw,5.5rem)]">
             {findUsContent.heading}
           </h2>
           <p className="max-w-[32rem] text-lg leading-relaxed text-smoke lg:pb-2">{findUsContent.intro}</p>
@@ -123,7 +123,7 @@ export default function FindUs() {
 
         <div id="contact" className="mt-24 grid scroll-mt-24 gap-10 border-t border-kadai/15 pt-16 lg:mt-32 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-5">
-            <h3 className="display text-[clamp(2.25rem,4vw,3.5rem)]">{findUsContent.contactHeading}</h3>
+            <h3 data-rise className="display text-[clamp(2.25rem,4vw,3.5rem)]">{findUsContent.contactHeading}</h3>
             <p className="mt-5 max-w-[28rem] text-lg leading-relaxed text-smoke">{findUsContent.contactIntro}</p>
           </div>
           <ul className="divide-y divide-kadai/15 border-y border-kadai/15 lg:col-span-7">

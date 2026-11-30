@@ -13,6 +13,7 @@ import { WhatsAppIcon } from "@/components/ui/BrandIcons";
  */
 export default function SiteHeader() {
   const [scrolled, setScrolled] = useState(false);
+  const [away, setAway] = useState(false);
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState<string>("#home");
   const toggleRef = useRef<HTMLButtonElement>(null);
@@ -25,7 +26,15 @@ export default function SiteHeader() {
 
   // Capsule style once the page has scrolled a little.
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40);
+    // 4 · Shy navigation: slips away while scrolling down, returns the moment you scroll up.
+    let last = window.scrollY;
+    const onScroll = () => {
+      const y = window.scrollY;
+      setScrolled(y > 40);
+      if (y > last + 4 && y > 160) setAway(true);
+      else if (y < last - 4 || y <= 160) setAway(false);
+      last = y;
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -82,9 +91,14 @@ export default function SiteHeader() {
   }, [open, close]);
 
   const capsule = scrolled && !open;
+  const hidden = away && !open;
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 pt-[env(safe-area-inset-top)]">
+    <header
+      data-intro-header
+      onFocusCapture={() => setAway(false)}
+      className={`fixed inset-x-0 top-0 z-50 pt-[env(safe-area-inset-top)] transition-transform duration-500 ease-[var(--ease-elegant)] ${hidden ? "-translate-y-[130%]" : "translate-y-0"}`}
+    >
       <div
         className={`mx-auto border transition-[max-width,margin,background-color,border-color,border-radius] duration-500 ease-[var(--ease-elegant)] ${
           capsule
@@ -124,6 +138,7 @@ export default function SiteHeader() {
             href={whatsappLink()}
             target="_blank"
             rel="noopener noreferrer"
+            data-magnetic
             className="btn btn-primary btn-sm ml-auto hidden sm:inline-flex lg:ml-0"
           >
             <WhatsAppIcon size={16} />
@@ -151,14 +166,20 @@ export default function SiteHeader() {
         ref={panelRef}
         inert={!open}
         aria-hidden={!open}
-        className={`fixed inset-0 -z-10 flex flex-col overflow-y-auto bg-kadai px-6 pb-[max(2.5rem,env(safe-area-inset-bottom))] pt-28 transition-[opacity,visibility] duration-300 lg:hidden ${
-          open ? "visible opacity-100" : "invisible opacity-0"
+        className={`fixed inset-0 -z-10 flex flex-col overflow-y-auto bg-kadai px-6 pb-[max(2.5rem,env(safe-area-inset-bottom))] pt-28 transition-[clip-path,visibility] duration-700 ease-[var(--ease-curtain)] lg:hidden ${
+          open ? "visible [clip-path:inset(0_0_0_0)]" : "invisible [clip-path:inset(0_0_100%_0)]"
         }`}
       >
         <ul className="flex flex-col">
-          {navLinks.map((link) => (
-            <li key={link.href} className="border-b border-brass/20">
-              <a href={link.href} onClick={() => close()} className="display block py-4 text-[2.6rem] leading-tight text-coco transition-colors hover:text-brass">
+          {navLinks.map((link, i) => (
+            <li key={link.href} className="overflow-hidden border-b border-brass/20">
+              {/* 13 · Curtain menu: links rise in one by one as the panel drops. */}
+              <a
+                href={link.href}
+                onClick={() => close()}
+                style={{ transitionDelay: open ? `${250 + i * 60}ms` : "0ms" }}
+                className={`display block py-4 text-[2.6rem] leading-tight text-coco transition-[transform,color] duration-700 ease-[var(--ease-elegant)] hover:text-brass ${open ? "translate-y-0" : "translate-y-full"}`}
+              >
                 {link.label}
               </a>
             </li>

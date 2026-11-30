@@ -26,9 +26,14 @@ Follow the production-web-builder standards. The owner is not a programmer: you 
 - One ornament only: the wave-and-tile line (`components/ui/TileLine.tsx`).
 - Never invent dishes, ingredients, prices, awards, history or claims. Draft copy must be marked for the owner to confirm.
 
-## Motion (Phase 3 — after owner approval)
-- GSAP + ScrollTrigger + Lenis, following the approved storyboard. Everything must respect `prefers-reduced-motion` and must never hide content if JavaScript fails.
-- Elements prepared for motion: hero `data-hero-photo`, story `data-ink`, menu `[data-dish-index]`.
+## Motion (Phase 3, built)
+- `components/motion/SiteMotion.tsx` loads `components/motion/runtime.ts` after the page appears (keeps the first load small).
+  The runtime sets up Lenis (mouse/trackpad only) and runs the scenes in `lib/motion/scenes.ts` inside `gsap.matchMedia()`.
+- Scenes are attached by data attributes: `data-rise` (line reveal), `data-ink`, `data-curtain`, `data-depth`, `data-hero-*`,
+  `data-strip-section/-pin/-frame/-word/-progress`, `data-wordmark`, `data-magnetic`, `data-intro*`.
+- Shy nav and curtain phone menu (SiteHeader) and the menu photo wipe (MenuShowcase) are CSS transitions.
+- Rules: start from the visible state (never hide content unless JS takes over); the opening scene's early hiding (`intro-pending`, app/layout.tsx)
+  has a 3.5 s safety timeout; everything is off under `prefers-reduced-motion`; no sideways scrolling on phones.
 
 ## Security (never break)
 - No secrets in client code; `NEXT_PUBLIC_*` only for public values.

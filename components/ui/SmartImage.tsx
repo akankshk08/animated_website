@@ -13,6 +13,8 @@ type Props = {
   position?: string;
   /** Placeholder ground: dark (for dark chapters) or leaf. */
   tone?: "dark" | "leaf";
+  /** Reveal with the curtain animation when scrolled into view. */
+  curtain?: boolean;
 };
 
 const GROUNDS = {
@@ -24,17 +26,17 @@ const GROUNDS = {
  * Shows the configured photo when it exists in /public/images,
  * otherwise a calm, clearly-labelled placeholder (never a cartoon or fake food).
  */
-export function SmartImage({ image, sizes, priority, className = "", label, position = "50% 50%", tone = "dark" }: Props) {
+export function SmartImage({ image, sizes, priority, className = "", label, position = "50% 50%", tone = "dark", curtain = false }: Props) {
   if (image.file) {
     return (
-      <div className={`relative overflow-hidden ${className}`}>
+      <div data-curtain={curtain ? "" : undefined} className={`relative overflow-hidden ${className}`}>
         <Image src={image.file} alt={image.alt} fill sizes={sizes} priority={priority} quality={82} className="object-cover" style={{ objectPosition: position }} />
       </div>
     );
   }
 
   return (
-    <div role="img" aria-label={`${image.alt} (photograph coming soon)`} className={`relative isolate overflow-hidden ${className}`} style={{ background: GROUNDS[tone] }}>
+    <div data-curtain={curtain ? "" : undefined} role="img" aria-label={`${image.alt} (photograph coming soon)`} className={`relative isolate overflow-hidden ${className}`} style={{ background: GROUNDS[tone] }}>
       <div aria-hidden="true" className="absolute inset-3 rounded-[inherit] border border-brass/25" />
       <div className="relative flex h-full flex-col items-center justify-center gap-3 p-6 text-center text-coco">
         <Camera size={20} strokeWidth={1.4} aria-hidden="true" className="text-brass" />

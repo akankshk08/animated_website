@@ -39,7 +39,7 @@ export default function DishEntry({ item, index, photo = "mobile", active = true
     <article
       aria-labelledby={headingId}
       data-dish-index={index}
-      className={`transition-opacity duration-500 ${photo === "mobile" ? "lg:flex lg:min-h-[78svh] lg:flex-col lg:justify-center lg:py-10" : ""} ${active ? "opacity-100" : "lg:opacity-70"}`}
+      className={`group transition-opacity duration-500 ${photo === "mobile" ? "lg:flex lg:min-h-[78svh] lg:flex-col lg:justify-center lg:py-10" : ""} ${active ? "opacity-100" : "lg:opacity-70"}`}
     >
       <DishPhoto
         url={item.imageUrl}
@@ -47,6 +47,7 @@ export default function DishEntry({ item, index, photo = "mobile", active = true
         name={item.name}
         soldOut={soldOut}
         sizes={photo === "mobile" ? "(min-width: 1024px) 1px, (min-width: 640px) 80vw, 100vw" : "(min-width: 1024px) 26rem, 100vw"}
+        curtain={photo === "mobile"}
         className={`mb-7 aspect-[4/5] w-full rounded-[8px] sm:aspect-[5/4] ${photo === "mobile" ? "lg:hidden" : ""}`}
       />
 
@@ -66,7 +67,10 @@ export default function DishEntry({ item, index, photo = "mobile", active = true
         </p>
       )}
       <h3 id={headingId} className={`display text-[clamp(2.25rem,3.6vw,3.5rem)] leading-[1] ${item.nameKannada ? "mt-1" : "mt-4"}`}>
-        {item.name}
+        {/* A thin chilli-red underline draws in under the name on hover. */}
+        <span className="bg-[linear-gradient(var(--color-chilli-bright),var(--color-chilli-bright))] bg-[length:0%_2px] bg-[position:0_100%] bg-no-repeat pb-1 transition-[background-size] duration-700 ease-[var(--ease-elegant)] group-hover:bg-[length:100%_2px]">
+          {item.name}
+        </span>
       </h3>
       {item.subtitle && <p className="mt-2 font-serif text-xl italic text-coco/80">{item.subtitle}</p>}
 

@@ -52,6 +52,34 @@
     html {
       scroll-behavior: auto;
     }
+
+    *,
+    *::before,
+    *::after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+    }
+  }
+
+  /* Smooth glide (Lenis) takes over scrolling on laptops. */
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+
+  /* Opening scene: parts wait for the animation (see app/layout.tsx and SiteMotion). */
+  .intro-pending [data-intro],
+  .intro-pending [data-intro-fade],
+  .intro-pending [data-intro-header] {
+    opacity: 0;
+  }
+
+  .intro-pending [data-hero-photo] {
+    clip-path: inset(47% 0 47% 0);
   }
 
   body {
@@ -218,6 +246,50 @@
 
   .snap-row > * {
     scroll-snap-align: start;
+  }
+
+  /* Arrow icons inside buttons slide forward on hover. */
+  .btn svg:last-child {
+    transition: transform 0.45s var(--ease-elegant);
+  }
+
+  .btn:hover svg:last-child {
+    transform: translateX(4px);
+  }
+
+  /* 10 · Film strip (laptops): the cooking photos sit in one long row that slides sideways. */
+  .is-strip {
+    display: flex !important;
+    flex-wrap: nowrap;
+    max-width: none !important;
+    width: max-content;
+    overflow: visible !important;
+  }
+
+  .is-strip > li {
+    /* Sized from the screen height: tall frames that fit the screen while the row is pinned. */
+    width: clamp(16rem, calc(72svh * 0.6667), 34rem) !important;
+    max-width: none !important;
+  }
+
+  .is-strip + .strip-progress {
+    display: block !important;
+  }
+
+  /* 10 · Stacked frames (phones, tablets): each photo slides up over the previous one. */
+  .is-stack {
+    flex-direction: column;
+    overflow: visible !important;
+    scroll-snap-type: none;
+    gap: 1.5rem;
+  }
+
+  .is-stack > li {
+    position: sticky;
+    top: 5rem;
+    width: 100% !important;
+    max-width: 30rem !important;
+    margin-inline: auto;
   }
 
   /* ── Admin dashboard (unchanged) ── */

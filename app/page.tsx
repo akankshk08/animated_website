@@ -8,6 +8,7 @@ import Menu from "@/components/sections/Menu";
 import Cooking from "@/components/sections/Cooking";
 import FindUs from "@/components/sections/FindUs";
 import StructuredData from "@/components/StructuredData";
+import SiteMotion from "@/components/motion/SiteMotion";
 
 // The menu comes from the database, so render on each request to always show the latest changes.
 export const dynamic = "force-dynamic";
@@ -28,6 +29,7 @@ export default async function HomePage() {
       <SiteFooter menu={menu} />
       <FloatingWhatsApp />
       <StructuredData menu={menu} />
+      <SiteMotion />
     </>
   );
 }
