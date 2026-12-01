@@ -34,7 +34,7 @@ There is no public sign-up. To add another admin or reset a password, run `npm r
 ## Deploying (Vercel + Turso) — all in the browser
 
 1. **Turso** (turso.tech): create a database (pick the Mumbai region), then copy its **URL** (`libsql://…`) and create a **token**.
-2. **Vercel** (vercel.com): Add New → Project → import `akankshk08/food_truck`. Before clicking Deploy, open *Environment Variables* and add:
+2. **Vercel** (vercel.com): Add New → Project → import `akankshk08/animated_website`. Use a **new** Turso database, not the one the old food_truck site uses: setup moves dish photos to new files the old site does not have. Before clicking Deploy, open *Environment Variables* and add:
    - `DATABASE_URL` = the Turso URL
    - `DATABASE_AUTH_TOKEN` = the Turso token
    - `ADMIN_EMAIL` = the email you'll sign in with
