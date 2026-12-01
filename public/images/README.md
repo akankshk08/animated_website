@@ -15,10 +15,10 @@ stand-ins and show a small "Serving suggestion" note on the menu until you uploa
 | `ingredients/*.webp` | Floating ingredients (hero, story, menu frame) | Supplied by the owner (1 Dec 2026) as transparent cutouts | — |
 | `story-kori-rotti.jpg` | Our Story (large) | Crop of the owner's Kori Rotti photo (1 Dec 2026, AI-generated) | Portrait 4:5: hands roasting masala in an iron kadai over flame, steam and warm light. |
 | `story-chicken-chilli.jpg` | Our Story (small) | Crop of the owner's Chicken Chilli photo (1 Dec 2026, AI-generated) | Grated coconut and curry leaves beside a grinding stone. |
-| `story-spices` | Cooking strip: Spice | Existing photo (source unknown) | Portrait 2:3: Byadgi chillies, coriander, pepper, cumin on stone or brass, overhead. |
-| `cooking-masala` | Cooking strip: Masala | Denzil Sebastian, CC BY-SA 4.0, Wikimedia Commons | Portrait 2:3 + 6-second video: bubbling masala, macro. |
-| `cooking-tava` | Cooking strip: Tava | Yakshitha, CC BY-SA 4.0, Wikimedia Commons | Portrait 2:3 + 6-second video: the tava or kadai over a live flame. |
-| `cooking-lace` | Cooking strip: Lace | Yakshitha, CC BY-SA 4.0, Wikimedia Commons | Portrait 2:3: a finished plate on banana leaf, backlit steam. |
+| `cooking-spices-stone.jpg` | Cooking strip: Spice | Supplied by the owner (1 Dec 2026, AI-generated) | Portrait 2:3: Byadgi chillies, coriander, pepper, cumin on stone or brass, overhead. |
+| `cooking-sukka-kadai.jpg` | Cooking strip: Masala | Supplied by the owner (1 Dec 2026, AI-generated) | Portrait 2:3 + 6-second video: bubbling masala, macro. |
+| `cooking-tava-pour.jpg` | Cooking strip: Tava | Supplied by the owner (1 Dec 2026, AI-generated) | Portrait 2:3 + 6-second video: the tava or kadai over a live flame. |
+| `cooking-lace-tava.jpg` | Cooking strip: Lace | Supplied by the owner (1 Dec 2026, AI-generated) | Portrait 2:3: a finished plate on banana leaf, backlit steam. |
 | `chicken-sukka-kadai.jpg`, `kori-rotti-bowl.jpg`, `chicken-chilli-bowl.jpg`, `neer-dose-plate.jpg`, `mushroom-biryani-handi.jpg` | Menu stand-ins (since 1 Dec 2026) | Supplied by the owner; they appear AI-generated. The printed "Serving suggestion" text was cropped off Neer Dose and Biryani, and a pixelated patch on the Biryani photo was painted over | 4:5 and 3:2 of each plated dish, ideally your own food. |
 | `*-plate.jpg`, `neer-dose.jpg`, `mushroom-biryani.jpg`, `story-*` (older) | No longer used by default; kept so a dish still pointing at them in /admin keeps working | Earlier stand-ins | — |
 

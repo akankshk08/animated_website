@@ -149,27 +149,24 @@ export const images = {
     brief: "Square or portrait: freshly grated coconut and curry leaves next to a traditional grinding stone.",
   },
   cookingSpice: {
-    src: "/images/story-spices",
-    alt: "Dried red chillies, coriander seeds, black peppercorns and cumin in a stone bowl",
+    src: "/images/cooking-spices-stone.jpg",
+    alt: "Dried red chillies, cinnamon, cardamom, cloves and star anise on a stone slab, with brass bowls of coriander seeds, peppercorns, cumin, mustard seeds and fenugreek",
     brief: "Portrait 2:3: Byadgi chillies, coriander, pepper, cumin and fresh grated coconut on stone or brass, overhead.",
   },
   cookingMasala: {
-    src: "/images/cooking-masala",
-    alt: "Close-up of Mangalorean chicken sukka masala in a steel pot",
+    src: "/images/cooking-sukka-kadai.jpg",
+    alt: "Chicken sukka cooking in an iron kadai over a flame, stirred with a wooden spatula, steam rising",
     brief: "Portrait 2:3 + 6-second video: bubbling masala or gravy, macro.",
-    credit: commons("Denzil Sebastian", "https://commons.wikimedia.org/wiki/File:Chicken_Sukka_Mangalorean_Cusine.JPG"),
   },
   cookingTava: {
-    src: "/images/cooking-tava",
-    alt: "Neer dose batter spread on a hot tava, steam rising",
+    src: "/images/cooking-tava-pour.jpg",
+    alt: "Neer dose batter poured from a ladle onto a hot iron tava, steam rising",
     brief: "Portrait 2:3 + 6-second video: the kadai or tava over a live flame.",
-    credit: commons("Yakshitha", "https://commons.wikimedia.org/wiki/File:Pouring_neer_dosa_batter_to_pan.jpg"),
   },
   cookingLace: {
-    src: "/images/cooking-lace",
-    alt: "A thin, lacy neer dose cooking on a tava, seen from above",
+    src: "/images/cooking-lace-tava.jpg",
+    alt: "A thin, lacy neer dose cooking on an iron tava, steam rising",
     brief: "Portrait 2:3: a finished plate on banana leaf with steam, backlit.",
-    credit: commons("Yakshitha", "https://commons.wikimedia.org/wiki/File:Neer_Dosa_(%E0%B2%A8%E0%B3%80%E0%B2%B0%E0%B3%81_%E0%B2%A6%E0%B3%8B%E0%B2%B8%E0%B3%86).jpg"),
   },
 } satisfies Record<string, SiteImage>;
 

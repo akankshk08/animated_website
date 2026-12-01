@@ -1,5 +1,5 @@
 import "server-only";
-import { images, standInDishPhotos, type PhotoCredit } from "@/config/brand";
+import { images, standInDishPhotos, type PhotoCredit, type SiteImage } from "@/config/brand";
 import type { MenuCardProduct } from "@/lib/menu-types";
 import { resolveImage } from "@/lib/images";
 
@@ -24,8 +24,8 @@ export function photoCreditsInUse(menu: MenuCardProduct[] | null): CreditLine[] 
     seen.add(credit.url);
     lines.push({ label, credit });
   };
-  for (const [key, image] of Object.entries(images)) {
-    if ("credit" in image && resolveImage(image).file) add(SITE_PHOTO_LABELS[key] ?? "Photo", image.credit);
+  for (const [key, image] of Object.entries(images) as [string, SiteImage][]) {
+    if (image.credit && resolveImage(image).file) add(SITE_PHOTO_LABELS[key] ?? "Photo", image.credit);
   }
   for (const dish of menu ?? []) {
     if (dish.imageUrl) add(`${dish.name} photo`, standInDishPhotos.credits[dish.imageUrl]);

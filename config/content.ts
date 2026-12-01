@@ -61,7 +61,7 @@ export const cookingContent = {
   intro: "The coastal kitchen, up close: the spices, the masala and the tava.",
   frames: [
     { word: "Spice", caption: "Dried red chillies and whole spices", image: images.cookingSpice },
-    { word: "Masala", caption: "Chicken sukka masala in the pot", image: images.cookingMasala },
+    { word: "Masala", caption: "Chicken sukka masala in the kadai", image: images.cookingMasala },
     { word: "Tava", caption: "Neer dose batter on a hot tava", image: images.cookingTava },
     { word: "Lace", caption: "A neer dose, thin as lace", image: images.cookingLace },
   ],
