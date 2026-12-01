@@ -9,6 +9,8 @@ import { TileLine } from "@/components/ui/TileLine";
 import { InstagramIcon, WhatsAppIcon } from "@/components/ui/BrandIcons";
 
 const linkClass = "text-coco/75 transition-colors duration-300 hover:text-brass";
+/** Footer links are at least 44px tall on touch screens, so they are easy to tap. */
+const tapClass = "inline-flex min-h-11 items-center lg:min-h-0";
 
 /** Footer: links, menu, contact, photo credits, and the brand name set very large. */
 export default function SiteFooter({ menu }: { menu: MenuCardProduct[] | null }) {
@@ -51,10 +53,10 @@ export default function SiteFooter({ menu }: { menu: MenuCardProduct[] | null })
 
           <nav aria-label="Footer" className="lg:col-span-2">
             <h2 className="text-sm text-brass">Explore</h2>
-            <ul className="mt-5 space-y-3">
+            <ul className="mt-4 space-y-1 lg:mt-5 lg:space-y-3">
               {navLinks.map((l) => (
                 <li key={l.href}>
-                  <a href={l.href} className={linkClass}>
+                  <a href={l.href} className={`${tapClass} ${linkClass}`}>
                     {l.label}
                   </a>
                 </li>
@@ -64,10 +66,10 @@ export default function SiteFooter({ menu }: { menu: MenuCardProduct[] | null })
 
           <div className="lg:col-span-3">
             <h2 className="text-sm text-brass">Menu</h2>
-            <ul className="mt-5 space-y-3">
+            <ul className="mt-4 space-y-1 lg:mt-5 lg:space-y-3">
               {(menu ?? []).map((m) => (
                 <li key={m.id}>
-                  <a href="#menu" className={linkClass}>
+                  <a href="#menu" className={`${tapClass} ${linkClass}`}>
                     {m.name}
                   </a>
                 </li>
@@ -86,7 +88,7 @@ export default function SiteFooter({ menu }: { menu: MenuCardProduct[] | null })
                 </span>
               </li>
               <li>
-                <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className={`flex items-center gap-3 ${linkClass}`}>
+                <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className={`flex min-h-11 items-center gap-3 lg:min-h-0 ${linkClass}`}>
                   <WhatsAppIcon size={16} className="text-brass" />
                   Order on WhatsApp
                 </a>
@@ -94,7 +96,7 @@ export default function SiteFooter({ menu }: { menu: MenuCardProduct[] | null })
               <li className="flex items-center gap-3 text-coco/75">
                 <InstagramIcon size={16} className="text-brass" />
                 {contact.instagramUrl ? (
-                  <a href={contact.instagramUrl} target="_blank" rel="noopener noreferrer" className={linkClass}>
+                  <a href={contact.instagramUrl} target="_blank" rel="noopener noreferrer" className={`${tapClass} ${linkClass}`}>
                     {contact.instagramHandle ? `@${contact.instagramHandle}` : "Instagram"}
                   </a>
                 ) : (
@@ -134,15 +136,16 @@ export default function SiteFooter({ menu }: { menu: MenuCardProduct[] | null })
           </p>
         )}
 
-        <div className="mt-6 flex flex-col gap-4 border-t border-coco/10 py-8 text-sm text-coco/60 sm:flex-row sm:items-center sm:justify-between">
+        {/* Extra space at the bottom on phones and tablets, so the round WhatsApp button never covers these links. */}
+        <div className="mt-6 flex flex-col gap-4 border-t border-coco/10 pb-28 pt-8 text-sm text-coco/60 sm:flex-row sm:items-center sm:justify-between lg:pb-8">
           <p>
             &copy; {year} {brand.name}
           </p>
           <div className="flex items-center gap-6">
-            <Link href="/privacy" className={linkClass}>
+            <Link href="/privacy" className={`${tapClass} ${linkClass}`}>
               Privacy
             </Link>
-            <a href="#home" className={`inline-flex items-center gap-2 ${linkClass}`}>
+            <a href="#home" className={`inline-flex min-h-11 items-center gap-2 lg:min-h-0 ${linkClass}`}>
               Back to top
               <ArrowUp size={14} aria-hidden="true" />
             </a>

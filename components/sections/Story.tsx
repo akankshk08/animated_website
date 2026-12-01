@@ -35,7 +35,7 @@ export default function Story() {
           </div>
 
           <div data-reveal-stagger className="lg:col-span-5 lg:col-start-8 lg:self-center">
-            <h2 id="story-heading" data-rise className="display text-[clamp(2.5rem,5vw,4.5rem)]">
+            <h2 id="story-heading" data-rise className="display text-[clamp(2.5rem,5vw,4.5rem)] lg:text-[clamp(2.6rem,4.1vw,4.5rem)]">
               {storyContent.heading.map((line) => (
                 <span key={line} className="block">
                   {line}

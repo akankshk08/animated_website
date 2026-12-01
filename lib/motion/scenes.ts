@@ -154,6 +154,9 @@ export function filmStrip() {
       start: "center center",
       end: () => `+=${distance()}`,
       pin: true,
+      // Hold the row with a transform rather than fixed positioning: same look, but the browser
+      // doesn't count the lock/unlock as a layout shift (which would hurt the page's speed score).
+      pinType: "transform",
       scrub: 0.6,
       invalidateOnRefresh: true,
       onUpdate: (self) => bar && gsap.set(bar, { scaleX: self.progress }),
