@@ -11,16 +11,16 @@ stand-ins and show a small "Serving suggestion" note on the menu until you uploa
 
 | File | Where it appears | Current photo | Shot brief for your own |
 |------|------------------|---------------|-------------------------|
-| `story-cooking` | Hero (opening screen) | Existing photo (source unknown — please confirm) | Landscape 3:2, 3000px+: Chicken Sukka close-up in an iron kadai or brass bowl, steam, dark background, dark space on the left for the headline. Plus an 8-second steam video. |
-| `story-kori-sukka` | Our Story (large) | Yakshitha, CC BY-SA 4.0, Wikimedia Commons | Portrait 4:5: hands roasting masala in an iron kadai over flame, steam and warm light. |
-| `story-coconut` | Our Story (small) | Existing photo (source unknown) | Grated coconut and curry leaves beside a grinding stone. |
+| `hero-sukka-cutout.webp` | Hero (opening screen), the floating plate | Owner's Chicken Sukka cutout (30 Nov 2026, AI-generated, sparkle mark kept). Original: `assets/dish-cutouts/` | Landscape 3:2, 3000px+: Chicken Sukka close-up in an iron kadai or brass bowl, steam, dark background. |
+| `ingredients/*.webp` | Floating ingredients (hero, story, menu frame) | Supplied by the owner (1 Dec 2026) as transparent cutouts | — |
+| `story-kori-rotti.jpg` | Our Story (large) | Crop of the owner's Kori Rotti photo (1 Dec 2026, AI-generated) | Portrait 4:5: hands roasting masala in an iron kadai over flame, steam and warm light. |
+| `story-chicken-chilli.jpg` | Our Story (small) | Crop of the owner's Chicken Chilli photo (1 Dec 2026, AI-generated) | Grated coconut and curry leaves beside a grinding stone. |
 | `story-spices` | Cooking strip: Spice | Existing photo (source unknown) | Portrait 2:3: Byadgi chillies, coriander, pepper, cumin on stone or brass, overhead. |
 | `cooking-masala` | Cooking strip: Masala | Denzil Sebastian, CC BY-SA 4.0, Wikimedia Commons | Portrait 2:3 + 6-second video: bubbling masala, macro. |
 | `cooking-tava` | Cooking strip: Tava | Yakshitha, CC BY-SA 4.0, Wikimedia Commons | Portrait 2:3 + 6-second video: the tava or kadai over a live flame. |
 | `cooking-lace` | Cooking strip: Lace | Yakshitha, CC BY-SA 4.0, Wikimedia Commons | Portrait 2:3: a finished plate on banana leaf, backlit steam. |
-| `chicken-sukka.jpg`, `kori-rotti.jpg`, `chicken-chilli.jpg` | Menu stand-ins | Supplied by the owner (30 Nov 2026) as transparent cutouts, placed on the brand's green backdrop. They appear AI-generated and keep the generator's small sparkle mark. Originals: `assets/dish-cutouts/` | 4:5 and 3:2 of each plated dish, ideally your own food. |
-| `mushroom-biryani.jpg` | Menu stand-in (imported once) | Existing photo (source unknown) | 4:5 and 3:2 of the plated dish. |
-| `neer-dose.jpg` | Menu stand-in for Neer Dose | Harikrishnan N, CC BY-SA 4.0, Wikimedia Commons | Neer Dose folded on banana leaf, overhead, plus a lace close-up. |
+| `chicken-sukka-kadai.jpg`, `kori-rotti-bowl.jpg`, `chicken-chilli-bowl.jpg`, `neer-dose-plate.jpg`, `mushroom-biryani-handi.jpg` | Menu stand-ins (since 1 Dec 2026) | Supplied by the owner; they appear AI-generated. The printed "Serving suggestion" text was cropped off Neer Dose and Biryani, and a pixelated patch on the Biryani photo was painted over | 4:5 and 3:2 of each plated dish, ideally your own food. |
+| `*-plate.jpg`, `neer-dose.jpg`, `mushroom-biryani.jpg`, `story-*` (older) | No longer used by default; kept so a dish still pointing at them in /admin keeps working | Earlier stand-ins | — |
 
 The Wikimedia Commons photos were cropped and colour-graded to match the site (the licence allows this, with credit).
 Remove a photo's `credit` in `config/brand.ts` when you replace it with your own.

@@ -3,27 +3,44 @@ import { ArrowDown, ArrowRight } from "lucide-react";
 import { images } from "@/config/brand";
 import { heroContent } from "@/config/content";
 import { resolveImage } from "@/lib/images";
+import { Ingredient } from "@/components/ui/Ingredient";
 
-/** Opening screen: the dish, full height, with the headline in the photo's dark side. */
+/** Opening screen: the Chicken Sukka plate floating on charcoal with its ingredients, and the headline beside it. */
 export default function Hero() {
   const photo = resolveImage(images.hero);
 
   return (
     <section id="home" aria-labelledby="hero-heading" className="grain relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-kadai">
-      {/* Photo: right two-thirds on laptops (the left stays dark for the words), full screen on phones. */}
-      <div data-hero-photo className="absolute inset-0 overflow-hidden lg:left-[34%]">
+      {/* The plate (a cut-out) floats on the charcoal with a few of its ingredients around it.
+          Laptops: plate on the right, words on the left. Phones: plate at the top, words below. */}
+      <div data-hero-photo className="absolute inset-0">
         {photo.file ? (
-          <Image src={photo.file} alt={photo.alt} fill priority sizes="(min-width: 1024px) 66vw, 100vw" quality={85} className="object-cover object-[50%_42%]" />
+          <div className="float-soft-slow absolute right-[-30%] top-[7%] w-[118%] sm:right-[-16%] sm:w-[88%] lg:right-[-7%] lg:top-1/2 lg:w-[min(60vw,1000px)] lg:-translate-y-1/2">
+            <Image
+              src={photo.file}
+              alt={photo.alt}
+              width={1600}
+              height={1494}
+              priority
+              sizes="(min-width: 1024px) 60vw, 118vw"
+              quality={85}
+              className="h-auto w-full drop-shadow-[0_40px_50px_rgb(0_0_0/0.55)]"
+            />
+          </div>
         ) : (
           <div className="h-full w-full bg-kadai-2" />
         )}
+        <Ingredient name="driedChillies" depth={-0.14} className="left-[6%] top-[13%] w-[17vw] lg:left-[33%] lg:top-[12%] lg:w-[6.5vw]" />
+        <Ingredient name="curryLeaves" depth={0.1} slow className="right-[4%] top-[5%] w-[15vw] lg:right-[3%] lg:top-[9%] lg:w-[7vw]" />
+        <Ingredient name="coconut" depth={0.22} className="hidden lg:block lg:bottom-[9%] lg:left-[47%] lg:w-[9vw]" />
+        <Ingredient name="wholeSpices" depth={0.3} slow className="hidden lg:block lg:bottom-[3%] lg:right-[12%] lg:w-[13vw]" />
+        <Ingredient name="garlic" depth={-0.06} className="hidden lg:block lg:left-[40%] lg:top-[27%] lg:w-[5.5vw]" />
         <div data-hero-veil aria-hidden="true" className="pointer-events-none absolute inset-0 z-[1] bg-kadai opacity-0" />
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[linear-gradient(0deg,#121411_6%,rgb(18_20_17/0.72)_40%,rgb(18_20_17/0.15)_72%)] lg:bg-[linear-gradient(90deg,#121411_0%,rgb(18_20_17/0.62)_26%,rgb(18_20_17/0)_58%),linear-gradient(0deg,rgb(18_20_17/0.8),rgb(18_20_17/0)_45%)]" />
+        {/* Phones: the words sit over the lower part of the plate, so the bottom darkens for reading. */}
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[linear-gradient(0deg,#121411_30%,rgb(18_20_17/0.75)_52%,rgb(18_20_17/0)_72%)] lg:hidden" />
       </div>
-      <div aria-hidden="true" className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-kadai/80 to-transparent" />
-
       <div data-hero-copy className="relative mx-auto flex w-full max-w-[1400px] flex-1 flex-col justify-end px-5 pb-12 pt-36 sm:px-8 lg:px-12 lg:pb-16">
-        <h1 id="hero-heading" data-intro className="display text-[clamp(2.6rem,12.8vw,9.75rem)] leading-[0.9] tracking-[-0.035em]">
+        <h1 id="hero-heading" data-intro className="display text-[clamp(2.6rem,12.8vw,9.75rem)] leading-[0.9] tracking-[-0.035em] lg:text-[clamp(4rem,7.4vw,8.5rem)]">
           {heroContent.headline.map((line) => (
             <span key={line} className="block">
               {line}

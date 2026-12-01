@@ -133,20 +133,19 @@ export const standInDishPhotos = {
 /** Site photos outside the menu. Alt text describes what is actually in each photo. */
 export const images = {
   hero: {
-    src: "/images/story-cooking",
-    alt: "Chicken sukka in an iron kadai, coated in roasted masala with curry leaves, steam rising",
+    src: "/images/hero-sukka-cutout.webp",
+    alt: "Mangalorean chicken sukka in a clay pot lined with banana leaf, with curry leaves, grated coconut and lemon",
     brief:
       "Landscape 3:2, 3000px+: Chicken Sukka close-up in an iron kadai or brass bowl, steam rising, dark background, dark space on the left for the headline. Plus an 8-second steam video.",
   },
   storyMain: {
-    src: "/images/story-kori-sukka",
-    alt: "Mangalorean kori sukka cooking in a pot, thick with roasted coconut masala",
+    src: "/images/story-kori-rotti",
+    alt: "Crisp kori rotti on a banana leaf beside a bowl of coastal chicken curry, a halved coconut behind",
     brief: "Portrait 4:5: hands roasting masala in an iron kadai over flame, steam and warm light.",
-    credit: commons("Yakshitha", "https://commons.wikimedia.org/wiki/File:Kori_Sukka_prepared_during_Aati_Amavasya.jpg"),
   },
   storySmall: {
-    src: "/images/story-coconut",
-    alt: "Freshly grated coconut beside a halved coconut on a banana leaf",
+    src: "/images/story-chicken-chilli",
+    alt: "Chicken chilli with green capsicum, onion and spring onion in a dark bowl",
     brief: "Square or portrait: freshly grated coconut and curry leaves next to a traditional grinding stone.",
   },
   cookingSpice: {
@@ -212,8 +211,8 @@ export const menu: MenuItem[] = [
     veg: false,
     spiceLevel: 3,
     image: {
-      src: "/images/chicken-sukka-plate.jpg",
-      alt: "Mangalorean chicken sukka in a clay pot lined with banana leaf, with curry leaves, grated coconut and lemon",
+      src: "/images/chicken-sukka-kadai.jpg",
+      alt: "Chicken sukka in an iron kadai, coated in dark roasted masala with curry leaves, steam rising",
       brief:
         "Dry, semi-dry sukka: bite-sized chicken, thick dark reddish-brown roasted masala, visible roasted grated coconut, curry leaves, caramelised onions, very little gravy. Brass bowl or banana-leaf-lined plate.",
     },
@@ -229,8 +228,8 @@ export const menu: MenuItem[] = [
     veg: false,
     spiceLevel: 2,
     image: {
-      src: "/images/kori-rotti-plate.jpg",
-      alt: "Crisp kori rotti on a banana leaf beside a clay pot of coastal chicken curry",
+      src: "/images/kori-rotti-bowl.jpg",
+      alt: "Crisp kori rotti on a banana leaf beside a bowl of coastal chicken curry with curry leaves",
       brief:
         "Brass bowl of rich reddish-brown coastal chicken gravy, with separate crisp, thin kori rotti wafers alongside. Banana-leaf presentation.",
     },
@@ -245,8 +244,8 @@ export const menu: MenuItem[] = [
     veg: true,
     spiceLevel: 1,
     image: {
-      src: "/images/mushroom-biryani",
-      alt: "Mushroom biryani in a copper handi — long-grain basmati with mushrooms, fried onions and herbs, on a banana leaf",
+      src: "/images/mushroom-biryani-handi.jpg",
+      alt: "Mushroom biryani in a copper handi with fried onions and coriander, on a banana leaf, whole mushrooms beside it",
       brief:
         "Mushroom biryani in a brass handi: visible mushroom pieces, long-grain basmati, fried onions, coriander and mint on top.",
     },
@@ -269,8 +268,8 @@ export const menuAdditions: (MenuItem & { categoryName: string })[] = [
     veg: true,
     spiceLevel: 0,
     image: {
-      src: "/images/neer-dose.jpg",
-      alt: "Folded neer dose on a banana leaf with coconut chutney",
+      src: "/images/neer-dose-plate.jpg",
+      alt: "Folded, lacy neer dose on a banana leaf in a brass plate",
       brief: "Neer Dose folded on banana leaf, overhead, plus a close-up of the lace texture. 4:5 and 1:1.",
     },
   },
@@ -284,12 +283,35 @@ export const menuAdditions: (MenuItem & { categoryName: string })[] = [
     veg: false,
     spiceLevel: 3,
     image: {
-      src: "/images/chicken-chilli-plate.jpg",
-      alt: "Chicken chilli in a white dish, topped with spring onion, coriander and green chilli",
+      src: "/images/chicken-chilli-bowl.jpg",
+      alt: "Chicken chilli with green capsicum, onion and spring onion in a dark bowl on a banana leaf",
       brief: "Chicken Chilli being tossed over the flame, plus plated. 4:5 + a 6-second video.",
     },
   },
 ];
+
+/* ── Ingredient cut-outs ───────────────────────────────────── */
+/*
+ * Transparent ingredient photos (supplied by the owner on 1 Dec 2026) that float beside dishes.
+ * `dishIngredients` says which ones appear with which dish in the menu (by the dish's slug).
+ * Only list ingredients that really are in the dish. A dish not listed simply shows none.
+ */
+export const ingredients = {
+  coconut: { src: "/images/ingredients/coconut.webp", width: 527, height: 494 },
+  curryLeaves: { src: "/images/ingredients/curry-leaves.webp", width: 443, height: 556 },
+  driedChillies: { src: "/images/ingredients/dried-chillies.webp", width: 539, height: 643 },
+  garlic: { src: "/images/ingredients/garlic.webp", width: 515, height: 369 },
+  wholeSpices: { src: "/images/ingredients/whole-spices.webp", width: 700, height: 347 },
+} as const;
+
+export type IngredientName = keyof typeof ingredients;
+
+export const dishIngredients: Record<string, IngredientName[]> = {
+  "chicken-sukka": ["coconut", "curryLeaves"],
+  "chicken-gravy-kori-rotti": ["wholeSpices"],
+  "mangalorean-chicken-chilli": ["driedChillies"],
+  "mushroom-biryani": ["wholeSpices"],
+};
 
 /* ── Navigation ────────────────────────────────────────────── */
 

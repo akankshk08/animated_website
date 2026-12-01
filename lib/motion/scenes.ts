@@ -89,6 +89,26 @@ export function depthLayers() {
 }
 
 /**
+ * Window into the next chapter: as a colour chapter arrives, it first shows as a rounded window
+ * in the middle of the screen and opens out to fill it. Scrubbed with the scroll, so scrolling back
+ * closes it again. `phone` starts the window larger and opens it over a shorter distance.
+ */
+export function chapterWindows(phone: boolean) {
+  const from = phone ? "inset(0% 5% 0% 5% round 24px)" : "inset(0% 16% 0% 16% round 40px)";
+  for (const el of all("[data-window]")) {
+    gsap.fromTo(
+      el,
+      { clipPath: from },
+      {
+        clipPath: "inset(0% 0% 0% 0% round 0px)",
+        ease: "none",
+        scrollTrigger: { trigger: el, start: "top bottom", end: phone ? "top 55%" : "top 25%", scrub: true },
+      }
+    );
+  }
+}
+
+/**
  * 5 · Frame shrink: leaving the opening screen, the photo shrinks into a rounded frame and dims,
  * the headline drifts up, and Our Story slides over it. `full` = laptops; phones only fade.
  */

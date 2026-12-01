@@ -1,14 +1,15 @@
 import { storyContent } from "@/config/content";
 import { resolveImage } from "@/lib/images";
 import { SmartImage } from "@/components/ui/SmartImage";
+import { Ingredient } from "@/components/ui/Ingredient";
 
-/** Our Story: a large opening sentence, then an editorial spread with two photos at different depths. */
+/** Our Story: a large opening sentence, then an editorial spread: two photos and two ingredients moving at different speeds. */
 export default function Story() {
   const main = resolveImage(storyContent.photos.main);
   const small = resolveImage(storyContent.photos.small);
 
   return (
-    <section id="story" aria-labelledby="story-heading" className="on-ivory relative z-10 bg-coco text-kadai">
+    <section id="story" aria-labelledby="story-heading" data-window className="on-ivory relative z-10 bg-coco text-kadai">
       <div className="mx-auto max-w-[1400px] px-5 py-24 sm:px-8 sm:py-32 lg:px-12 lg:py-40">
         <p data-ink className="display max-w-[24ch] text-[clamp(2rem,4.6vw,4.25rem)] leading-[1.06]">
           {storyContent.statement}
@@ -28,6 +29,9 @@ export default function Story() {
             <div data-depth="0.1" className="absolute bottom-0 right-0 w-[46%] rounded-[8px] bg-coco p-[10px]">
               <SmartImage image={small} sizes="(min-width: 1024px) 18vw, 44vw" className="aspect-square w-full rounded-[6px]" curtain />
             </div>
+            {/* Third, fastest layer: ingredient cut-outs from the dishes, floating past the photos. */}
+            <Ingredient name="coconut" depth={0.24} className="bottom-[30%] left-[-4%] z-10 w-[24%] lg:left-[-6%] lg:w-[20%]" />
+            <Ingredient name="curryLeaves" depth={0.32} slow className="right-[4%] top-[-4%] hidden w-[16%] sm:block" />
           </div>
 
           <div data-reveal-stagger className="lg:col-span-5 lg:col-start-8 lg:self-center">

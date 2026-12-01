@@ -43,6 +43,31 @@ const PHOTO_REFRESH = [
   },
   { slug: "mangalorean-chicken-chilli", from: "/images/chicken-chilli.jpg", oldDescription: "Red chilli chicken tossed in a dark pan" },
 ];
+/** Fourth one-time step: the owner's new dark, warm dish photos of 1 Dec 2026 replace the bundled ones. */
+const PHOTO_REFRESH_V2_FLAG = "dish_photo_refresh_v2";
+const PHOTO_REFRESH_V2 = [
+  {
+    slug: "chicken-sukka",
+    from: "/images/chicken-sukka-plate.jpg",
+    oldDescription: "Mangalorean chicken sukka in a clay pot lined with banana leaf, with curry leaves, grated coconut and lemon",
+  },
+  {
+    slug: "chicken-gravy-kori-rotti",
+    from: "/images/kori-rotti-plate.jpg",
+    oldDescription: "Crisp kori rotti on a banana leaf beside a clay pot of coastal chicken curry",
+  },
+  {
+    slug: "mangalorean-chicken-chilli",
+    from: "/images/chicken-chilli-plate.jpg",
+    oldDescription: "Chicken chilli in a white dish, topped with spring onion, coriander and green chilli",
+  },
+  { slug: "neer-dose", from: "/images/neer-dose.jpg", oldDescription: "Folded neer dose on a banana leaf with coconut chutney" },
+  {
+    slug: "mushroom-biryani",
+    from: "/images/mushroom-biryani.jpg",
+    oldDescription: "Mushroom biryani in a copper handi — long-grain basmati with mushrooms, fried onions and herbs, on a banana leaf",
+  },
+];
 
 function findImage(src: string): string | null {
   for (const ext of ["", ".avif", ".webp", ".jpg", ".jpeg", ".png"]) {
@@ -74,7 +99,8 @@ async function main() {
     await importStarterMenu(db);
   }
   await addMenuAdditions(db);
-  await refreshDishPhotos(db);
+  await refreshDishPhotos(db, PHOTO_REFRESH_FLAG, PHOTO_REFRESH);
+  await refreshDishPhotos(db, PHOTO_REFRESH_V2_FLAG, PHOTO_REFRESH_V2);
 
   console.log("Database ready.");
   client.close();
@@ -191,12 +217,12 @@ async function addMenuAdditions(db: Db) {
  * their photo description. Only rows still using the OLD bundled photo change, and a description is only
  * replaced if it is still the original wording — anything set in /admin is left alone.
  */
-async function refreshDishPhotos(db: Db) {
-  const done = await db.select().from(schema.appMeta).where(eq(schema.appMeta.key, PHOTO_REFRESH_FLAG));
+async function refreshDishPhotos(db: Db, flag: string, changes: { slug: string; from: string; oldDescription: string }[]) {
+  const done = await db.select().from(schema.appMeta).where(eq(schema.appMeta.key, flag));
   if (done.length > 0) return;
   const all = [...menu, ...menuAdditions];
   await db.transaction(async (tx) => {
-    for (const { slug, from, oldDescription } of PHOTO_REFRESH) {
+    for (const { slug, from, oldDescription } of changes) {
       const item = all.find((m) => m.id === slug);
       const to = item ? findImage(item.image.src) : null;
       if (!item || !to) continue;
@@ -206,7 +232,7 @@ async function refreshDishPhotos(db: Db) {
         .where(and(eq(schema.products.slug, slug), eq(schema.products.imageUrl, from), eq(schema.products.imageAlt, oldDescription)));
       await tx.update(schema.products).set({ imageUrl: to }).where(and(eq(schema.products.slug, slug), eq(schema.products.imageUrl, from)));
     }
-    await tx.insert(schema.appMeta).values({ key: PHOTO_REFRESH_FLAG, value: new Date().toISOString() });
+    await tx.insert(schema.appMeta).values({ key: flag, value: new Date().toISOString() });
   });
 }
 

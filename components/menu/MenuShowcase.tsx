@@ -1,9 +1,14 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
+import { dishIngredients, ingredients } from "@/config/brand";
 import type { MenuCardProduct } from "@/lib/menu-types";
 import DishEntry from "./DishEntry";
 import { DishPhoto } from "./DishPhoto";
+
+/** Where a dish's ingredients float in the pinned frame: first one top right, second bottom left. */
+const ACCENT_SPOTS = ["right-[5%] top-[5%] w-[26%] rotate-[6deg]", "bottom-[5%] left-[5%] w-[22%] -rotate-[5deg]"];
 
 /**
  * The menu. On laptops a large photo frame stays pinned on the left while the dishes scroll by
@@ -69,6 +74,29 @@ export default function MenuShowcase({ items }: { items: MenuCardProduct[] }) {
                 />
               </div>
             ))}
+            {/* Each dish brings one or two of its own ingredients with it (config/brand.ts → dishIngredients). */}
+            {items.map((item, i) =>
+              (dishIngredients[item.slug] ?? []).slice(0, 2).map((name, q) => {
+                const ing = ingredients[name];
+                const place = i === active ? "translate-y-0 opacity-100" : i < active ? "-translate-y-12 opacity-0" : "translate-y-12 opacity-0";
+                return (
+                  <div
+                    key={`${item.id}-${name}`}
+                    className={`pointer-events-none absolute z-30 transition-[opacity,translate] duration-700 ease-[var(--ease-elegant)] motion-reduce:transition-none ${ACCENT_SPOTS[q]} ${place}`}
+                    style={{ transitionDelay: i === active ? `${300 + q * 140}ms` : "0ms" }}
+                  >
+                    <Image
+                      src={ing.src}
+                      alt=""
+                      width={ing.width}
+                      height={ing.height}
+                      sizes="12vw"
+                      className={`h-auto w-full drop-shadow-[0_16px_18px_rgb(0_0_0/0.55)] ${q ? "float-soft-slow" : "float-soft"}`}
+                    />
+                  </div>
+                );
+              })
+            )}
             <div className="pointer-events-none absolute inset-3 z-30 rounded-[4px] border border-brass/50" />
             <p className="absolute left-6 top-6 z-30 rounded-full bg-leaf-deep/80 px-3 py-1 text-sm text-coco">
               {active + 1} / {items.length}

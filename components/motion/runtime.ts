@@ -11,6 +11,7 @@ import {
   depthLayers,
   filmStrip,
   frameShrink,
+  chapterWindows,
   inkFill,
   captionReveals,
   revealGroups,
@@ -52,6 +53,9 @@ function openingScene(shorter: boolean) {
     .from(split.lines, { yPercent: 105, duration: 1.1, ease: "power4.out", stagger: 0.13 }, 0.95)
     .fromTo(fades, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.9, ease: "power3.out", stagger: 0.14 }, 1.45);
   if (img) tl.fromTo(img, { scale: 1.18 }, { scale: 1, duration: 2.7, ease: "power3.out", clearProps: "transform" }, 0.15);
+  // The floating ingredients arrive one by one once the plate is in view.
+  const floaters = Array.from(photo.querySelectorAll<HTMLElement>("[data-float]"));
+  if (floaters.length) tl.fromTo(floaters, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 1, ease: "back.out(1.7)", stagger: 0.09 }, 0.9);
   if (header) tl.fromTo(header, { opacity: 0, y: -12 }, { opacity: 1, y: 0, duration: 0.9, ease: "power3.out", clearProps: "transform,opacity" }, 1.6);
   if (shorter) tl.timeScale(1.4);
   // Starting states are now set by GSAP, so the CSS hiding can go.
@@ -109,6 +113,7 @@ export function startMotion(): () => void {
           revealGroups(phone);
           curtainReveals();
           frameShrink(laptop);
+          chapterWindows(phone);
           wordmarkRise();
           if (laptop) {
             depthLayers();

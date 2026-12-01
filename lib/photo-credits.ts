@@ -6,7 +6,7 @@ import { resolveImage } from "@/lib/images";
 const SITE_PHOTO_LABELS: Record<string, string> = {
   hero: "Opening photo",
   storyMain: "Story photo",
-  storySmall: "Coconut photo",
+  storySmall: "Small story photo",
   cookingSpice: "Spice photo",
   cookingMasala: "Masala photo",
   cookingTava: "Tava photo",

@@ -11,7 +11,9 @@ export default function Menu({ items }: { items: MenuCardProduct[] | null }) {
   const hasPrices = !!items?.some((item) => item.variants.length > 0);
 
   return (
-    <section id="menu" aria-labelledby="menu-heading" className="relative bg-leaf">
+    // The ivory behind the menu shows around it while it opens out of a window (laptops, motion on).
+    <div className="bg-coco">
+    <section id="menu" aria-labelledby="menu-heading" data-window className="relative bg-leaf">
       <TileLine className="text-brass/45" />
       <div className="mx-auto max-w-[1400px] px-5 pb-24 pt-20 sm:px-8 sm:pb-32 sm:pt-28 lg:px-12">
         <header className="grid gap-8 lg:grid-cols-2 lg:items-end lg:gap-16 xl:gap-24">
@@ -43,5 +45,6 @@ export default function Menu({ items }: { items: MenuCardProduct[] | null }) {
         )}
       </div>
     </section>
+    </div>
   );
 }

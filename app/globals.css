@@ -309,3 +309,19 @@
     background: linear-gradient(90deg, transparent, rgb(215 182 106 / 0.55), transparent);
   }
 }
+
+/* Floating ingredient cut-outs breathe gently on their own (off under reduced motion via the rule above). */
+@keyframes float-soft {
+  from {
+    transform: translateY(-6px) rotate(-2.5deg);
+  }
+  to {
+    transform: translateY(6px) rotate(2.5deg);
+  }
+}
+.float-soft {
+  animation: float-soft 7.5s ease-in-out infinite alternate;
+}
+.float-soft-slow {
+  animation: float-soft 10s ease-in-out -4s infinite alternate;
+}

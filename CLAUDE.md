@@ -13,6 +13,7 @@ Follow the production-web-builder standards. The owner is not a programmer: you 
 - Auth: `lib/auth/*` (scrypt hashes, random session tokens stored hashed, httpOnly cookie, DB-backed login rate limit).
 - Photos: `lib/storage.ts` (Vercel Blob if `BLOB_STORE_ID` (OIDC) or `BLOB_READ_WRITE_TOKEN`, else `UPLOAD_DIR` served by `app/media/[name]`). Uploads are re-encoded by sharp.
   Bundled dish photos under `/images/` are stand-ins and show "Serving suggestion" (`lib/stand-in.ts`); uploaded photos never do.
+  Ingredient cut-outs (`public/images/ingredients/`, `ingredients` + `dishIngredients` in `config/brand.ts`) float via `components/ui/Ingredient.tsx`; only list ingredients that are really in a dish.
   Free-licence photos need a `credit` (author, licence, link, changes) — the footer lists credits for photos in use (`lib/photo-credits.ts`).
 - Schema: `lib/db/schema.ts` → `npm run db:generate` → migration in `drizzle/` → `npm run db:setup`.
   `scripts/db-setup.ts` one-time steps only ever ADD (new dishes, empty Kannada names); never overwrite what the owner edited.
@@ -30,7 +31,8 @@ Follow the production-web-builder standards. The owner is not a programmer: you 
 - `components/motion/SiteMotion.tsx` loads `components/motion/runtime.ts` after the page appears (keeps the first load small).
   The runtime sets up Lenis (mouse/trackpad only) and runs the scenes in `lib/motion/scenes.ts` inside `gsap.matchMedia()`.
 - Scenes are attached by data attributes: `data-rise` (line reveal), `data-ink`, `data-curtain`, `data-depth`, `data-hero-*`,
-  `data-strip-section/-pin/-frame/-word/-progress`, `data-wordmark`, `data-magnetic`, `data-intro*`.
+  `data-strip-section/-pin/-frame/-word/-progress`, `data-wordmark`, `data-magnetic`, `data-intro*`, `data-window` (chapter opens out of a rounded window), `data-float` (ingredients).
+- Hero (Version B, approved 1 Dec 2026): Sukka plate cut-out on charcoal with floating ingredients; menu frame brings each dish's ingredients.
 - Shy nav and curtain phone menu (SiteHeader) and the menu photo wipe (MenuShowcase) are CSS transitions.
 - Rules: start from the visible state (never hide content unless JS takes over); the opening scene's early hiding (`intro-pending`, app/layout.tsx)
   has a 3.5 s safety timeout; everything is off under `prefers-reduced-motion`; no sideways scrolling on phones.
